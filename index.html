@@ -1,0 +1,4154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redrhino Secondary School Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #c8102e;
+            --red-dark: #8a0b20;
+            --red-light: #fce8ea;
+            --cream: #fdf8f0;
+            --cream-dark: #f5ede0;
+            --brown: #6d4c41;
+            --brown-light: #d7ccc8;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #eeeeee;
+            --gray-300: #e0e0e0;
+            --gray-400: #bdbdbd;
+            --gray-500: #9e9e9e;
+            --gray-600: #757575;
+            --gray-700: #616161;
+            --gray-800: #424242;
+            --gray-900: #212121;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(200, 16, 46, 0.35);
+        }
+
+        .btn-brown {
+            background: var(--brown);
+            color: #fff;
+        }
+        .btn-brown:hover {
+            background: #5d4037;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #2e7d32;
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #1b5e20;
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+        }
+        .btn-lg {
+            padding: 14px 36px;
+            font-size: 1.1rem;
+        }
+        .btn-danger {
+            background: #d32f2f;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #b71c1c;
+        }
+        .btn-warning {
+            background: #f57c00;
+            color: #fff;
+        }
+        .btn-warning:hover {
+            background: #e65100;
+        }
+
+        header {
+            background: var(--white);
+            padding: 10px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--red);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--red);
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--red), var(--brown));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 900;
+            border: 2px solid var(--brown);
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '🦏';
+            font-size: 1.4rem;
+            position: absolute;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        .logo-text span {
+            color: var(--brown);
+            font-weight: 400;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--gray-700);
+            transition: color var(--transition);
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 10px;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+        }
+
+        .hero {
+            padding: 50px 0 60px;
+            background: linear-gradient(135deg, var(--red-dark) 0%, var(--brown) 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🦏';
+            position: absolute;
+            right: -30px;
+            top: -30px;
+            font-size: 200px;
+            opacity: 0.05;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .hero-content h1 .highlight {
+            color: #ffd54f;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+            margin: 12px 0 20px;
+            max-width: 480px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats .stat {
+            text-align: center;
+        }
+        .hero-stats .stat .number {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffd54f;
+        }
+        .hero-stats .stat .label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 280px;
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .slider-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slider-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .slider-slide .slide-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+        .slider-slide h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        .slider-slide p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all var(--transition);
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .slider-btn.prev {
+            left: 8px;
+        }
+        .slider-btn.next {
+            right: 8px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+        }
+
+        .slider-dot.active {
+            background: #fff;
+            transform: scale(1.2);
+        }
+
+        .announcements-section {
+            padding: 50px 0;
+            background: var(--cream);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section-title h2 {
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            font-weight: 700;
+        }
+        .section-title h2 .highlight {
+            color: var(--red);
+        }
+
+        .announcement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .announcement-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            border: 1px solid var(--gray-200);
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .announcement-card .media {
+            height: 160px;
+            background: var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--gray-500);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .announcement-card .media img,
+        .announcement-card .media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .announcement-card .body {
+            padding: 16px 18px 18px;
+        }
+
+        .announcement-card .body .tag {
+            display: inline-block;
+            background: var(--red-light);
+            color: var(--red);
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .announcement-card .body .admin-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .announcement-card .body h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .announcement-card .body p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+        .announcement-card .body .date {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-top: 6px;
+        }
+
+        .dashboard {
+            display: none;
+            padding: 25px 0 50px;
+            background: var(--cream);
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding: 16px 22px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--red);
+        }
+
+        .dashboard-header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-header .user-info .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--red);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .dashboard-header .user-info .name {
+            font-weight: 600;
+        }
+        .dashboard-header .user-info .role-badge {
+            font-size: 0.7rem;
+            background: var(--gray-200);
+            padding: 2px 12px;
+            border-radius: 50px;
+            color: var(--gray-700);
+        }
+        .dashboard-header .user-info .id-badge {
+            font-size: 0.7rem;
+            background: var(--red-light);
+            color: var(--red);
+            padding: 2px 12px;
+            border-radius: 50px;
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .dashboard-tabs .tab {
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: var(--gray-200);
+            font-weight: 500;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+            color: var(--gray-700);
+        }
+
+        .dashboard-tabs .tab:hover {
+            background: var(--gray-300);
+        }
+
+        .dashboard-tabs .tab.active {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-container {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .table-container table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .table-container thead {
+            background: var(--cream-dark);
+        }
+
+        .table-container th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .table-container td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .table-container tr:hover {
+            background: var(--cream);
+        }
+
+        .status-paid {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        .status-pending {
+            color: #f57c00;
+            font-weight: 600;
+        }
+
+        .form-card {
+            background: var(--white);
+            padding: 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            max-width: 700px;
+            margin-bottom: 24px;
+        }
+
+        .form-card h4 {
+            margin-bottom: 14px;
+            color: var(--brown);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1.5px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            transition: border var(--transition);
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+
+        .form-group textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .file-upload-wrapper {
+            border: 2px dashed var(--gray-300);
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .file-upload-wrapper:hover {
+            border-color: var(--red);
+            background: var(--red-light);
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-wrapper .icon {
+            font-size: 2rem;
+            color: var(--gray-400);
+        }
+
+        .file-upload-wrapper p {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .message-item {
+            padding: 12px 16px;
+            background: var(--cream);
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--red);
+            margin-bottom: 8px;
+        }
+
+        .message-item .msg-sender {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .message-item .msg-date {
+            font-size: 0.7rem;
+            color: var(--gray-500);
+        }
+        .message-item .msg-body {
+            margin-top: 4px;
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            max-width: 500px;
+            width: 100%;
+            padding: 28px 22px 24px;
+            border-radius: var(--radius);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+            animation: modalFade 0.3s ease;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-400);
+            transition: color var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--gray-800);
+        }
+
+        .modal h2 {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+        .modal .role-tag {
+            display: inline-block;
+            background: var(--red-light);
+            color: var(--red);
+            padding: 2px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .demo-note {
+            margin-top: 12px;
+            padding: 10px;
+            background: var(--cream);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            text-align: center;
+        }
+
+        .badge-red {
+            background: var(--red-light);
+            color: var(--red);
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+        .flex {
+            display: flex;
+        }
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+        .gap-10 {
+            gap: 10px;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .mt-20 {
+            margin-top: 20px;
+        }
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .home-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 16px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border-top: 4px solid var(--red);
+        }
+
+        .stat-card .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--red);
+        }
+        .stat-card .label {
+            color: var(--gray-600);
+            font-size: 0.8rem;
+        }
+
+        .csv-upload-area {
+            border: 2px dashed var(--gray-300);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: all var(--transition);
+            background: var(--gray-50);
+            cursor: pointer;
+        }
+
+        .csv-upload-area:hover {
+            border-color: var(--red);
+            background: var(--red-light);
+        }
+
+        .csv-upload-area .icon-big {
+            font-size: 3rem;
+            color: var(--gray-400);
+        }
+
+        .csv-upload-area .file-name {
+            color: var(--red);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .csv-preview {
+            background: var(--white);
+            padding: 16px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            margin-top: 16px;
+            max-height: 300px;
+            overflow: auto;
+        }
+
+        .csv-preview table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .csv-preview table th {
+            background: var(--cream-dark);
+            padding: 6px 10px;
+            border: 1px solid var(--gray-300);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .csv-preview table td {
+            padding: 6px 10px;
+            border: 1px solid var(--gray-300);
+        }
+
+        .template-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--brown);
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+            text-decoration: none;
+        }
+
+        .template-download:hover {
+            background: #5d4037;
+            transform: translateY(-2px);
+        }
+
+        .result-statement {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-top: 16px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .result-statement .header {
+            text-align: center;
+            border-bottom: 3px solid var(--red);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .result-statement .header .school-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 6px;
+        }
+
+        .result-statement .header .school-logo .logo-big {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--red), var(--brown));
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--brown);
+            position: relative;
+        }
+
+        .result-statement .header .school-logo .logo-big::after {
+            content: '🦏';
+            font-size: 2.5rem;
+            position: absolute;
+        }
+
+        .result-statement .header .school-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--red);
+            letter-spacing: 1px;
+        }
+
+        .result-statement .header .school-motto {
+            font-size: 0.85rem;
+            color: var(--brown);
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .result-statement .header .student-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: var(--cream);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+        }
+
+        .result-statement .header .student-info span {
+            font-weight: 600;
+        }
+        .result-statement .header .student-info .label {
+            color: var(--gray-600);
+            font-weight: 400;
+        }
+
+        .result-statement .term-section {
+            margin-bottom: 24px;
+        }
+
+        .result-statement .term-section .term-title {
+            background: var(--red);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-statement .term-section .term-title .term-total {
+            font-weight: 400;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .result-statement table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .result-statement table th {
+            background: var(--cream-dark);
+            padding: 8px 12px;
+            text-align: left;
+            border: 1px solid var(--gray-300);
+            font-weight: 600;
+        }
+
+        .result-statement table td {
+            padding: 8px 12px;
+            border: 1px solid var(--gray-300);
+        }
+
+        .result-statement table tr:nth-child(even) {
+            background: var(--gray-50);
+        }
+
+        .result-statement .comments-section {
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--cream);
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--brown);
+        }
+
+        .result-statement .comments-section h5 {
+            color: var(--brown);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .result-statement .comments-section .comment-item {
+            padding: 6px 0;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 0.9rem;
+        }
+
+        .result-statement .comments-section .comment-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-statement .comments-section .comment-item .commenter {
+            font-weight: 600;
+            color: var(--red);
+        }
+
+        .result-statement .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 2px solid var(--gray-200);
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .result-statement .footer .signature {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .result-statement .footer .signature .sig-line {
+            text-align: center;
+        }
+
+        .result-statement .footer .signature .sig-line .line {
+            width: 150px;
+            border-top: 1px solid var(--gray-400);
+            margin: 4px auto;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .upload-progress {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+        }
+
+        .upload-progress .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .upload-progress .progress-bar .progress-fill {
+            height: 100%;
+            background: var(--red);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .upload-progress .status-text {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .individual-ca-form {
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .individual-ca-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+            align-items: end;
+        }
+
+        .individual-ca-form .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .slider-container {
+                max-width: 100%;
+                height: 220px;
+                margin: 0 auto;
+            }
+            .home-buttons {
+                justify-content: center;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .individual-ca-form .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0 6px;
+                gap: 8px;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+            .nav-cta {
+                display: none;
+            }
+            .nav-cta.mobile {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                gap: 8px;
+                margin-top: 4px;
+            }
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .announcement-grid {
+                grid-template-columns: 1fr;
+            }
+            .slider-container {
+                height: 180px;
+            }
+            .dashboard-tabs .tab {
+                font-size: 0.7rem;
+                padding: 5px 10px;
+            }
+            .hero {
+                padding: 30px 0 40px;
+            }
+            .hero-stats {
+                flex-direction: row;
+                gap: 15px;
+                justify-content: center;
+            }
+            .hero-stats .stat .number {
+                font-size: 1.2rem;
+            }
+            .individual-ca-form .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 12px;
+            }
+            .hero {
+                padding: 20px 0 30px;
+            }
+            .hero-stats {
+                flex-direction: row;
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-stats .stat .number {
+                font-size: 1rem;
+            }
+            .hero-stats .stat .label {
+                font-size: 0.7rem;
+            }
+            .slider-container {
+                height: 160px;
+            }
+            .slider-slide .slide-icon {
+                font-size: 2.5rem;
+            }
+            .slider-slide h3 {
+                font-size: 1rem;
+            }
+            .slider-slide p {
+                font-size: 0.75rem;
+            }
+            .slider-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+            }
+            .table-container {
+                font-size: 0.75rem;
+            }
+            .table-container th,
+            .table-container td {
+                padding: 6px 8px;
+            }
+            .modal {
+                padding: 18px 14px;
+            }
+            .dashboard-header {
+                padding: 12px 14px;
+            }
+            .dashboard-header .user-info .avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+            }
+            .form-card {
+                padding: 16px;
+            }
+            .btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+            .btn-lg {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .dashboard-tabs .tab {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+            }
+            .logo {
+                font-size: 1rem;
+            }
+            .logo-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 1.2rem;
+            }
+            .logo-icon::after {
+                font-size: 1rem;
+            }
+            .logo-text span {
+                font-size: 0.5rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .individual-ca-form .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">
+                        Redrhino
+                        <span>Secondary School</span>
+                    </div>
+                </div>
+
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li class="home-link"><a href="#" onclick="showHome()">Home</a></li>
+                    <li class="home-link"><a href="#" onclick="showHome()">About</a></li>
+                    <li class="home-link"><a href="#" onclick="showHome()">Contact</a></li>
+                    <li><a href="#" id="logoutLink" style="display:none;color:var(--red);" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+
+                <div class="nav-cta" id="navCta">
+                    <a href="#" class="btn btn-primary btn-sm" onclick="scrollToLogin()"><i class="fas fa-sign-in-alt"></i> Login</a>
+                </div>
+
+                <div class="nav-cta mobile" id="mobileCta" style="display:none;">
+                    <a href="#" class="btn btn-primary btn-sm" onclick="scrollToLogin()"><i class="fas fa-sign-in-alt"></i> Login</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>
+                        Welcome to <br />
+                        <span class="highlight">Redrhino</span> Portal
+                    </h1>
+                    <p>
+                        Complete school management system. Access grades, statements,
+                        payments, and learning materials.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="number" id="totalStudents">0</div>
+                            <div class="label">Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="number" id="totalTeachers">0</div>
+                            <div class="label">Teachers</div>
+                        </div>
+                        <div class="stat">
+                            <div class="number" id="totalPosts">0</div>
+                            <div class="label">Posts</div>
+                        </div>
+                    </div>
+                    <div class="home-buttons">
+                        <a href="#" class="btn btn-white btn-lg" onclick="scrollToLogin()"><i class="fas fa-sign-in-alt"></i> Login Now</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="slider-container" id="sliderContainer">
+                        <div class="slider-track" id="sliderTrack">
+                            <div class="slider-slide">
+                                <div class="slide-icon">📚</div>
+                                <h3>Learning Materials</h3>
+                                <p>Access documents, videos, and notes</p>
+                            </div>
+                            <div class="slider-slide">
+                                <div class="slide-icon">📊</div>
+                                <h3>Track Your Grades</h3>
+                                <p>View CAs and exam results</p>
+                            </div>
+                            <div class="slider-slide">
+                                <div class="slide-icon">💰</div>
+                                <h3>Fee Management</h3>
+                                <p>Check payments and balances</p>
+                            </div>
+                            <div class="slider-slide">
+                                <div class="slide-icon">📄</div>
+                                <h3>Download Results</h3>
+                                <p>Get your official statement</p>
+                            </div>
+                        </div>
+                        <button class="slider-btn prev" onclick="slidePrev()">‹</button>
+                        <button class="slider-btn next" onclick="slideNext()">›</button>
+                        <div class="slider-dots" id="sliderDots"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="announcements-section" id="announcements">
+        <div class="container">
+            <div class="section-title">
+                <h2>📢 <span class="highlight">Announcements</span> &amp; Updates</h2>
+            </div>
+
+            <div class="announcement-grid" id="announcementGrid"></div>
+
+            <div id="postSection" style="display:none;margin-top:40px;">
+                <div class="form-card">
+                    <h4><i class="fas fa-upload" style="color:var(--red);"></i> Post New Update</h4>
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="postTitle" placeholder="Enter title..." />
+                    </div>
+                    <div class="form-group">
+                        <label>Content</label>
+                        <textarea id="postContent" placeholder="Write content..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="postType">
+                            <option value="announcement">Announcement</option>
+                            <option value="video">Video</option>
+                            <option value="document">Document</option>
+                            <option value="image">Image</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Media URL</label>
+                        <input type="text" id="postMedia" placeholder="https://example.com/file.jpg" />
+                    </div>
+                    <div class="file-upload-wrapper" onclick="document.getElementById('postFileUpload').click()">
+                        <i class="fas fa-cloud-upload-alt icon"></i>
+                        <p>Click to upload from device</p>
+                        <input type="file" id="postFileUpload" accept="image/*,video/*,.pdf,.doc,.docx" />
+                    </div>
+                    <button class="btn btn-primary" onclick="postAnnouncement()"><i class="fas fa-plus"></i> Post</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2 id="modalTitle">Login</h2>
+            <span class="role-tag" id="modalRoleTag">welcome</span>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username / ID</label>
+                    <input type="text" id="loginUsername" placeholder="Enter username or RRSC ID" required />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="avatar" id="dashAvatar">U</div>
+                    <div>
+                        <div class="name" id="dashName">User</div>
+                        <div>
+                            <span class="role-badge" id="dashRole">Student</span>
+                            <span class="id-badge" id="dashId">RRSC0000</span>
+                            <span class="role-badge" style="background:var(--red-light);color:var(--red);" id="dashClass">Form 1A</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn btn-primary btn-sm" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+
+            <div class="dashboard-tabs" id="dashTabs"></div>
+            <div id="dashContent"></div>
+        </div>
+    </section>
+
+    <script>
+        // ============================================================
+        // PERSISTENT DATABASE - CLEAN START (NO SAMPLE DATA)
+        // ============================================================
+        class Database {
+            constructor() {
+                this.key = 'redrhino_db_clean';
+                this.data = this.load();
+            }
+
+            load() {
+                try {
+                    const raw = localStorage.getItem(this.key);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        // Ensure all required collections exist
+                        if (!parsed.users) parsed.users = {};
+                        if (!parsed.teachers) parsed.teachers = {};
+                        if (!parsed.pupils) parsed.pupils = {};
+                        if (!parsed.announcements) parsed.announcements = [];
+                        if (!parsed.cAs) parsed.cAs = {};
+                        if (!parsed.fees) parsed.fees = {};
+                        if (!parsed.messages) parsed.messages = {};
+                        if (!parsed.materials) parsed.materials = {};
+                        if (!parsed.comments) parsed.comments = {};
+                        if (!parsed.authLogs) parsed.authLogs = {};
+                        if (!parsed.timetable) parsed.timetable = {};
+                        if (!parsed.teacherSubjects) parsed.teacherSubjects = {};
+                        if (!parsed.departments) parsed.departments = ['Science', 'Humanities', 'Mathematics', 'Languages'];
+                        if (!parsed.classes) parsed.classes = ['Form 1A', 'Form 1B', 'Form 2A', 'Form 2B', 'Grade 10A',
+                            'Grade 10B', 'Grade 11A', 'Grade 11B', 'Grade 12A', 'Grade 12B'
+                        ];
+                        if (!parsed.subjects) parsed.subjects = ['Mathematics', 'English', 'Science', 'Biology',
+                            'Chemistry', 'Physics', 'Social Studies', 'History', 'Geography', 'Business Studies',
+                            'Computer Studies', 'Physical Education'
+                        ];
+                        return parsed;
+                    }
+                } catch (e) { console.error('Error loading DB:', e); }
+                return this.getDefaultData();
+            }
+
+            getDefaultData() {
+                // Only system users - NO sample teachers or pupils
+                const data = {
+                    users: {
+                        admin: { id: 'admin1', username: 'admin', password: 'admin123', role: 'admin', name: 'Admin User',
+                            class: 'Staff' },
+                        accountant: { id: 'acc1', username: 'accountant', password: 'account123', role: 'accountant',
+                            name: 'Accountant User', class: 'Finance' },
+                        teacher1: { id: 't1', username: 'teacher', password: 'teacher123', role: 'teacher',
+                            name: 'Teacher User', class: 'Mathematics', department: 'Mathematics' }
+                    },
+                    teachers: {
+                        t1: { id: 't1', name: 'Teacher User', department: 'Mathematics', classes: [] }
+                    },
+                    pupils: {},
+                    announcements: [{ id: 1, title: 'Welcome to Redrhino Portal',
+                        content: 'The system is ready. Please login to get started.', type: 'announcement',
+                        media: '', date: new Date().toISOString().split('T')[0], author: 'Admin' }],
+                    cAs: {},
+                    fees: {},
+                    messages: {},
+                    materials: {},
+                    comments: {},
+                    authLogs: { admin: [{ action: 'System initialized (clean)', date: new Date().toISOString().replace(
+                            'T', ' ') }] },
+                    timetable: {
+                        'Form 1A': { Monday: 'Math, English, Science', Tuesday: 'Social Studies, Math, PE' },
+                        'Form 1B': { Monday: 'Math, English, Science', Tuesday: 'Social Studies, Math, PE' },
+                        'Form 2A': { Monday: 'Math, English, Science', Tuesday: 'Social Studies, Math, PE' },
+                        'Form 2B': { Monday: 'Math, English, Science', Tuesday: 'Social Studies, Math, PE' },
+                        'Grade 10A': { Monday: 'Biology, Math, English', Tuesday: 'Chemistry, Physics, Math' },
+                        'Grade 10B': { Monday: 'Biology, Math, English', Tuesday: 'Chemistry, Physics, Math' },
+                        'Grade 11A': { Monday: 'Biology, Math, English', Tuesday: 'Chemistry, Physics, Math' },
+                        'Grade 11B': { Monday: 'Biology, Math, English', Tuesday: 'Chemistry, Physics, Math' },
+                        'Grade 12A': { Monday: 'Biology, Math, English', Tuesday: 'Chemistry, Physics, Math' },
+                        'Grade 12B': { Monday: 'Biology, Math, English', Tuesday: 'Chemistry, Physics, Math' }
+                    },
+                    teacherSubjects: { t1: ['Mathematics', 'Science'] },
+                    departments: ['Science', 'Humanities', 'Mathematics', 'Languages', 'Business Studies'],
+                    classes: ['Form 1A', 'Form 1B', 'Form 2A', 'Form 2B', 'Grade 10A', 'Grade 10B', 'Grade 11A',
+                        'Grade 11B', 'Grade 12A', 'Grade 12B'
+                    ],
+                    subjects: ['Mathematics', 'English', 'Science', 'Biology', 'Chemistry', 'Physics', 'Social Studies',
+                        'History', 'Geography', 'Business Studies', 'Computer Studies', 'Physical Education'
+                    ]
+                };
+                return data;
+            }
+
+            save() { try { localStorage.setItem(this.key, JSON.stringify(this.data)); } catch (e) { console.error(
+                        'Error saving DB:', e); } }
+
+            getUsers() { return this.data.users; }
+            getTeachers() { return this.data.teachers; }
+            getPupils() { return this.data.pupils; }
+            getAnnouncements() { return this.data.announcements; }
+            getCAs() { return this.data.cAs; }
+            getFees() { return this.data.fees; }
+            getMessages() { return this.data.messages; }
+            getMaterials() { return this.data.materials; }
+            getComments() { return this.data.comments; }
+            getAuthLogs() { return this.data.authLogs; }
+            getTimetable() { return this.data.timetable; }
+            getTeacherSubjects() { return this.data.teacherSubjects; }
+            getDepartments() { return this.data.departments; }
+            getClasses() { return this.data.classes; }
+            getSubjects() { return this.data.subjects; }
+
+            addAnnouncement(ann) { this.data.announcements.unshift(ann);
+                this.save(); }
+            updateAnnouncement(id, updated) { const idx = this.data.announcements.findIndex(a => a.id === id); if (idx !==
+                    -1) { this.data.announcements[idx] = { ...this.data.announcements[idx], ...updated };
+                this.save(); } }
+            deleteAnnouncement(id) { this.data.announcements = this.data.announcements.filter(a => a.id !== id);
+                this.save(); }
+
+            addUser(user) { this.data.users[user.username] = user;
+                this.save(); }
+            updateUser(username, data) { if (this.data.users[username]) { this.data.users[username] = { ...this.data
+                        .users[username], ...data };
+                    this.save(); } }
+            deleteUser(username) { delete this.data.users[username];
+                this.save(); }
+
+            addPupil(pupil) { this.data.pupils[pupil.id] = pupil;
+                this.save(); }
+            updatePupil(id, data) { if (this.data.pupils[id]) { this.data.pupils[id] = { ...this.data.pupils[id], ...
+                        data };
+                    this.save(); } }
+            deletePupil(id) { delete this.data.pupils[id];
+                this.save(); }
+
+            addTeacher(teacher) { this.data.teachers[teacher.id] = teacher;
+                this.save(); }
+            updateTeacher(id, data) { if (this.data.teachers[id]) { this.data.teachers[id] = { ...this.data.teachers[id],
+                        ...data };
+                    this.save(); } }
+            deleteTeacher(id) { delete this.data.teachers[id];
+                this.save(); }
+
+            addCA(classKey, term, subject, tests) { if (!this.data.cAs[classKey]) this.data.cAs[classKey] = {};
+                if (!this.data.cAs[classKey][term]) this.data.cAs[classKey][term] = {};
+                this.data.cAs[classKey][term][subject] = tests;
+                this.save(); }
+
+            addIndividualCA(pupilId, classKey, term, subject, test1, test2) {
+                if (!this.data.cAs[classKey]) this.data.cAs[classKey] = {};
+                if (!this.data.cAs[classKey][term]) this.data.cAs[classKey][term] = {};
+                // Store with pupil ID to track individual
+                const key = pupilId + '_' + subject;
+                this.data.cAs[classKey][term][key] = { pupilId, subject, test1, test2 };
+                this.save();
+            }
+
+            deleteCA(classKey, term, subject) { if (this.data.cAs[classKey] && this.data.cAs[classKey][term]) { delete this
+                        .data.cAs[classKey][term][subject];
+                    this.save(); } }
+
+            addFee(pupilId, term, amount) { if (this.data.fees[pupilId] && this.data.fees[pupilId][term]) { this.data.fees[
+                        pupilId][term].paid += amount; if (this.data.fees[pupilId][term].paid >= this.data.fees[pupilId][
+                            term
+                        ].total) { this.data.fees[pupilId][term].status = 'Paid'; } else { this.data.fees[pupilId][
+                            term
+                        ].status = 'Pending'; }
+                    this.save(); } }
+            updateFeeTotal(pupilId, term, total) { if (this.data.fees[pupilId] && this.data.fees[pupilId][term]) { this
+                        .data.fees[pupilId][term].total = total; if (this.data.fees[pupilId][term].paid >= total) { this
+                            .data.fees[pupilId][term].status = 'Paid'; }
+                    this.save(); } }
+
+            addMessage(pupilId, message) { if (!this.data.messages[pupilId]) this.data.messages[pupilId] = [];
+                this.data.messages[pupilId].push(message);
+                this.save(); }
+
+            addMaterial(classKey, material) { if (!this.data.materials[classKey]) this.data.materials[classKey] = [];
+                this.data.materials[classKey].push(material);
+                this.save(); }
+
+            addComment(pupilId, comment) { if (!this.data.comments[pupilId]) this.data.comments[pupilId] = [];
+                this.data.comments[pupilId].push(comment);
+                this.save(); }
+
+            addAuthLog(username, action) { if (!this.data.authLogs[username]) this.data.authLogs[username] = [];
+                this.data.authLogs[username].push({ action: action, date: new Date().toISOString().replace('T', ' ') });
+                this.save(); }
+
+            assignTeacherSubject(teacherId, subject) { if (!this.data.teacherSubjects[teacherId]) { this.data
+                        .teacherSubjects[teacherId] = []; } if (!this.data.teacherSubjects[teacherId].includes(subject)) { this
+                        .data.teacherSubjects[teacherId].push(subject);
+                    this.save(); } }
+            removeTeacherSubject(teacherId, subject) { if (this.data.teacherSubjects[teacherId]) { this.data
+                        .teacherSubjects[teacherId] = this.data.teacherSubjects[teacherId].filter(s => s !== subject);
+                    this.save(); } }
+
+            addDepartment(dept) { if (!this.data.departments.includes(dept)) { this.data.departments.push(dept);
+                    this.save(); } }
+            removeDepartment(dept) { this.data.departments = this.data.departments.filter(d => d !== dept);
+                this.save(); }
+
+            addClass(cls) { if (!this.data.classes.includes(cls)) { this.data.classes.push(cls);
+                    this.save(); } }
+            removeClass(cls) { this.data.classes = this.data.classes.filter(c => c !== cls);
+                this.save(); }
+
+            addSubject(subj) { if (!this.data.subjects.includes(subj)) { this.data.subjects.push(subj);
+                    this.save(); } }
+            removeSubject(subj) { this.data.subjects = this.data.subjects.filter(s => s !== subj);
+                this.save(); }
+
+            // Get CAs for a specific pupil
+            getPupilCAs(pupilId, classKey) {
+                const results = [];
+                if (this.data.cAs[classKey]) {
+                    for (const term in this.data.cAs[classKey]) {
+                        for (const key in this.data.cAs[classKey][term]) {
+                            if (key.startsWith(pupilId + '_')) {
+                                const data = this.data.cAs[classKey][term][key];
+                                results.push({ term, subject: data.subject, test1: data.test1, test2: data.test2 });
+                            }
+                        }
+                    }
+                }
+                return results;
+            }
+        }
+
+        const DB = new Database();
+
+        // ============================================================
+        // GLOBAL STATE
+        // ============================================================
+        let currentUser = null;
+        let currentRole = null;
+        let slideIndex = 0;
+        let slideInterval;
+        let csvData = null;
+        let csvHeaders = null;
+
+        // ============================================================
+        // SLIDER
+        // ============================================================
+        function initSlider() {
+            const slides = document.querySelectorAll('.slider-slide');
+            const dotsContainer = document.getElementById('sliderDots');
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            });
+            updateSlider();
+            startAutoSlide();
+        }
+
+        function updateSlider() {
+            const track = document.getElementById('sliderTrack');
+            const total = document.querySelectorAll('.slider-slide').length;
+            if (slideIndex >= total) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = total - 1;
+            track.style.transform = `translateX(-${slideIndex * 100}%)`;
+            document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+                dot.className = 'slider-dot' + (i === slideIndex ? ' active' : '');
+            });
+        }
+
+        function goToSlide(index) { slideIndex = index;
+            updateSlider();
+            resetAutoSlide(); }
+
+        function slideNext() { const total = document.querySelectorAll('.slider-slide').length;
+            slideIndex = (slideIndex + 1) % total;
+            updateSlider();
+            resetAutoSlide(); }
+
+        function slidePrev() { const total = document.querySelectorAll('.slider-slide').length;
+            slideIndex = (slideIndex - 1 + total) % total;
+            updateSlider();
+            resetAutoSlide(); }
+
+        function startAutoSlide() { slideInterval = setInterval(slideNext, 4000); }
+
+        function resetAutoSlide() { clearInterval(slideInterval);
+            startAutoSlide(); }
+
+        // ============================================================
+        // RENDER ANNOUNCEMENTS
+        // ============================================================
+        function renderAnnouncements() {
+            const grid = document.getElementById('announcementGrid');
+            if (!grid) return;
+            const announcements = DB.getAnnouncements();
+            grid.innerHTML = '';
+
+            announcements.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'announcement-card';
+
+                let mediaHtml = '';
+                if (item.type === 'video' && item.media) {
+                    mediaHtml =
+                        `<div class="media"><video src="${item.media}" controls style="width:100%;height:100%;object-fit:cover;"></video></div>`;
+                } else if (item.type === 'image' && item.media) {
+                    mediaHtml = `<div class="media"><img src="${item.media}" alt="${item.title}" /></div>`;
+                } else if (item.type === 'document' && item.media) {
+                    mediaHtml =
+                        `<div class="media" style="background:var(--gray-100);"><i class="fas fa-file-pdf" style="font-size:3.5rem;color:var(--red);"></i></div>`;
+                } else {
+                    mediaHtml =
+                    `<div class="media"><i class="fas fa-bullhorn" style="font-size:3rem;"></i></div>`;
+                }
+
+                let adminActions = '';
+                if (currentUser && currentUser.role === 'admin') {
+                    adminActions = `
+                        <div class="admin-actions">
+                            <button class="btn btn-sm btn-primary" onclick="editPost(${item.id})"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deletePost(${item.id})"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    ${mediaHtml}
+                    <div class="body">
+                        <span class="tag">${item.type}</span>
+                        <h4>${item.title}</h4>
+                        <p>${item.content}</p>
+                        <div class="date">📅 ${item.date} • ${item.author || 'Admin'}</div>
+                        ${adminActions}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.getElementById('totalStudents').textContent = Object.keys(DB.getPupils()).length;
+            document.getElementById('totalTeachers').textContent = Object.keys(DB.getTeachers()).length;
+            document.getElementById('totalPosts').textContent = announcements.length;
+        }
+
+        // ============================================================
+        // POST / EDIT / DELETE
+        // ============================================================
+        function postAnnouncement() {
+            const title = document.getElementById('postTitle').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+            const type = document.getElementById('postType').value;
+            const media = document.getElementById('postMedia').value.trim();
+            if (!title || !content) { alert('Please fill in title and content.'); return; }
+            DB.addAnnouncement({ id: Date.now(), title, content, type, media, date: new Date().toISOString().split('T')[0],
+                author: currentUser?.name || 'Admin' });
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postContent').value = '';
+            document.getElementById('postMedia').value = '';
+            document.getElementById('postFileUpload').value = '';
+            renderAnnouncements();
+            alert('✅ Post published successfully!');
+        }
+
+        function deletePost(id) { if (confirm('Delete this post?')) { DB.deleteAnnouncement(id);
+                renderAnnouncements();
+                alert('✅ Post deleted.'); } }
+
+        function editPost(id) {
+            const post = DB.getAnnouncements().find(a => a.id === id);
+            if (!post) return;
+            const newTitle = prompt('Edit title:', post.title);
+            if (newTitle === null) return;
+            const newContent = prompt('Edit content:', post.content);
+            if (newContent === null) return;
+            DB.updateAnnouncement(id, { title: newTitle, content: newContent, date: new Date().toISOString().split('T')[0] });
+            renderAnnouncements();
+            alert('✅ Post updated.');
+        }
+
+        document.getElementById('postFileUpload')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('postMedia').value = event.target.result;
+                    alert('📎 File loaded: ' + file.name);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.addEventListener('change', function(e) {
+            if (e.target.id === 'materialFileUpload') {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        document.getElementById('materialUrl').value = event.target.result;
+                        alert('📎 File loaded: ' + file.name);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        });
+
+        // ============================================================
+        // HAMBURGER
+        // ============================================================
+        document.getElementById('hamburger').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const navLinks = document.getElementById('navLinks');
+            const mobileCta = document.getElementById('mobileCta');
+            const isOpen = navLinks.classList.toggle('open');
+            mobileCta.style.display = isOpen ? 'flex' : 'none';
+            const icon = this.querySelector('i');
+            icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+        });
+
+        document.addEventListener('click', function(e) {
+            const nav = document.querySelector('.nav');
+            const navLinks = document.getElementById('navLinks');
+            const mobileCta = document.getElementById('mobileCta');
+            const hamburger = document.getElementById('hamburger');
+            if (!nav.contains(e.target) && navLinks.classList.contains('open')) {
+                navLinks.classList.remove('open');
+                mobileCta.style.display = 'none';
+                const icon = hamburger.querySelector('i');
+                icon.className = 'fas fa-bars';
+            }
+        });
+
+        // ============================================================
+        // LOGIN
+        // ============================================================
+        function scrollToLogin() {
+            document.getElementById('loginModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        document.getElementById('modalClose').addEventListener('click', function() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            const users = DB.getUsers();
+            let foundUser = null;
+
+            for (const key in users) {
+                const user = users[key];
+                if ((user.username === username || user.studentId === username) && user.password === password) {
+                    foundUser = user;
+                    break;
+                }
+            }
+
+            if (foundUser) {
+                currentUser = foundUser;
+                currentRole = foundUser.role;
+                DB.addAuthLog(foundUser.username, 'Logged in');
+                loginUser(foundUser);
+                document.getElementById('loginModal').classList.remove('active');
+                document.body.style.overflow = '';
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+            } else {
+                alert('❌ Invalid username or password. Please try again.');
+            }
+        });
+
+        // ============================================================
+        // LOGIN USER
+        // ============================================================
+        function loginUser(user) {
+            document.getElementById('logoutLink').style.display = 'inline';
+            document.getElementById('navCta').style.display = 'none';
+            document.querySelectorAll('.home-link').forEach(el => el.style.display = 'none');
+
+            document.getElementById('announcements').style.display = 'none';
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+
+            document.getElementById('dashAvatar').textContent = user.name.charAt(0);
+            document.getElementById('dashName').textContent = user.name;
+            document.getElementById('dashRole').textContent = user.role.toUpperCase();
+            document.getElementById('dashId').textContent = user.studentId || user.username;
+            document.getElementById('dashClass').textContent = user.class || 'N/A';
+
+            if (user.role === 'admin' || user.role === 'teacher' || user.role === 'accountant') {
+                document.getElementById('postSection').style.display = 'block';
+            } else {
+                document.getElementById('postSection').style.display = 'none';
+            }
+
+            renderDashboard(user);
+            renderAnnouncements();
+        }
+
+        // ============================================================
+        // RENDER DASHBOARD
+        // ============================================================
+        function renderDashboard(user) {
+            const tabsContainer = document.getElementById('dashTabs');
+            const contentContainer = document.getElementById('dashContent');
+
+            let tabs = [];
+            let contents = {};
+
+            if (user.role === 'admin') {
+                tabs = [
+                    { id: 'admin-overview', label: '📊 Overview' },
+                    { id: 'admin-users', label: '👥 Users' },
+                    { id: 'admin-pupils', label: '🎓 Pupils' },
+                    { id: 'admin-teachers', label: '👨‍🏫 Teachers' },
+                    { id: 'admin-classes', label: '📚 Classes' },
+                    { id: 'admin-fees', label: '💰 Fees' },
+                    { id: 'admin-messages', label: '💬 Messages' },
+                    { id: 'admin-bulk', label: '📤 Bulk Upload' },
+                    { id: 'admin-auth', label: '🔐 Logs' },
+                    { id: 'admin-password', label: '🔑 Password' }
+                ];
+                contents = {
+                    'admin-overview': renderAdminOverview(user),
+                    'admin-users': renderAdminUsers(user),
+                    'admin-pupils': renderAdminPupils(user),
+                    'admin-teachers': renderAdminTeachers(user),
+                    'admin-classes': renderAdminClasses(user),
+                    'admin-fees': renderAdminFees(user),
+                    'admin-messages': renderAdminMessages(user),
+                    'admin-bulk': renderBulkUpload(user),
+                    'admin-auth': renderAdminAuth(user),
+                    'admin-password': renderPasswordChange(user)
+                };
+            } else if (user.role === 'accountant') {
+                tabs = [
+                    { id: 'acc-overview', label: '📊 Overview' },
+                    { id: 'acc-fees', label: '💰 Fees' },
+                    { id: 'acc-payments', label: '💳 Payments' },
+                    { id: 'acc-reports', label: '📄 Reports' },
+                    { id: 'acc-password', label: '🔑 Password' }
+                ];
+                contents = {
+                    'acc-overview': renderAccountantOverview(user),
+                    'acc-fees': renderAccountantFees(user),
+                    'acc-payments': renderAccountantPayments(user),
+                    'acc-reports': renderAccountantReports(user),
+                    'acc-password': renderPasswordChange(user)
+                };
+            } else if (user.role === 'teacher') {
+                tabs = [
+                    { id: 'teacher-overview', label: '📊 Overview' },
+                    { id: 'teacher-ca', label: '📝 CAs' },
+                    { id: 'teacher-comments', label: '💬 Comments' },
+                    { id: 'teacher-timetable', label: '📅 Timetable' },
+                    { id: 'teacher-materials', label: '📚 Materials' },
+                    { id: 'teacher-password', label: '🔑 Password' }
+                ];
+                contents = {
+                    'teacher-overview': renderTeacherOverview(user),
+                    'teacher-ca': renderTeacherCA(user),
+                    'teacher-comments': renderTeacherComments(user),
+                    'teacher-timetable': renderTeacherTimetable(user),
+                    'teacher-materials': renderTeacherMaterials(user),
+                    'teacher-password': renderPasswordChange(user)
+                };
+            } else if (user.role === 'pupil') {
+                tabs = [
+                    { id: 'pupil-overview', label: '📊 Dashboard' },
+                    { id: 'pupil-grades', label: '📈 Grades' },
+                    { id: 'pupil-fees', label: '💰 Fees' },
+                    { id: 'pupil-materials', label: '📚 Materials' },
+                    { id: 'pupil-subjects', label: '📖 Subjects' },
+                    { id: 'pupil-messages', label: '💬 Messages' },
+                    { id: 'pupil-statement', label: '📄 Statement' },
+                    { id: 'pupil-password', label: '🔑 Password' }
+                ];
+                contents = {
+                    'pupil-overview': renderPupilOverview(user),
+                    'pupil-grades': renderPupilGrades(user),
+                    'pupil-fees': renderPupilFees(user),
+                    'pupil-materials': renderPupilMaterials(user),
+                    'pupil-subjects': renderPupilSubjects(user),
+                    'pupil-messages': renderPupilMessages(user),
+                    'pupil-statement': renderPupilStatement(user),
+                    'pupil-password': renderPasswordChange(user)
+                };
+            }
+
+            tabsContainer.innerHTML = '';
+            tabs.forEach((tab, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'tab' + (index === 0 ? ' active' : '');
+                btn.textContent = tab.label;
+                btn.dataset.tab = tab.id;
+                btn.onclick = function() {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    const content = document.getElementById('tab-' + tab.id);
+                    if (content) content.classList.add('active');
+                };
+                tabsContainer.appendChild(btn);
+            });
+
+            contentContainer.innerHTML = '';
+            tabs.forEach((tab, index) => {
+                const div = document.createElement('div');
+                div.className = 'tab-content' + (index === 0 ? ' active' : '');
+                div.id = 'tab-' + tab.id;
+                div.innerHTML = contents[tab.id] || '<p>Content not available.</p>';
+                contentContainer.appendChild(div);
+            });
+        }
+
+        // ============================================================
+        // BULK UPLOAD
+        // ============================================================
+        function renderBulkUpload(user) {
+            return `
+                <h4>📤 Bulk Upload Teachers & Pupils</h4>
+                <p style="color:var(--gray-600);margin-bottom:16px;">
+                    Upload CSV files to add multiple teachers or pupils at once. 
+                    Download the example template to see the required format.
+                </p>
+
+                <div class="grid-2">
+                    <div class="form-card">
+                        <h4>👨‍🏫 Bulk Upload Teachers</h4>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                            <button class="template-download" onclick="downloadTeacherTemplate()">
+                                <i class="fas fa-download"></i> Download Template
+                            </button>
+                        </div>
+                        <div class="csv-upload-area" onclick="document.getElementById('teacherCSV').click()">
+                            <i class="fas fa-file-csv icon-big"></i>
+                            <p>Click to upload teacher CSV file</p>
+                            <div class="file-name" id="teacherFileName">No file selected</div>
+                            <input type="file" id="teacherCSV" accept=".csv" />
+                        </div>
+                        <div id="teacherPreview" style="display:none;" class="csv-preview"></div>
+                        <button class="btn btn-success" onclick="uploadTeachers()" style="margin-top:12px;width:100%;">
+                            <i class="fas fa-upload"></i> Upload Teachers
+                        </button>
+                        <div class="upload-progress" id="teacherProgress">
+                            <div class="status-text" id="teacherStatus">Processing...</div>
+                            <div class="progress-bar"><div class="progress-fill" id="teacherProgressFill"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h4>🎓 Bulk Upload Pupils</h4>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                            <button class="template-download" onclick="downloadPupilTemplate()">
+                                <i class="fas fa-download"></i> Download Template
+                            </button>
+                        </div>
+                        <div class="csv-upload-area" onclick="document.getElementById('pupilCSV').click()">
+                            <i class="fas fa-file-csv icon-big"></i>
+                            <p>Click to upload pupil CSV file</p>
+                            <div class="file-name" id="pupilFileName">No file selected</div>
+                            <input type="file" id="pupilCSV" accept=".csv" />
+                        </div>
+                        <div id="pupilPreview" style="display:none;" class="csv-preview"></div>
+                        <button class="btn btn-success" onclick="uploadPupils()" style="margin-top:12px;width:100%;">
+                            <i class="fas fa-upload"></i> Upload Pupils
+                        </button>
+                        <div class="upload-progress" id="pupilProgress">
+                            <div class="status-text" id="pupilStatus">Processing...</div>
+                            <div class="progress-bar"><div class="progress-fill" id="pupilProgressFill"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background:var(--white);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-top:16px;">
+                    <h5 style="color:var(--brown);">📋 CSV Format Guide</h5>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;font-size:0.85rem;">
+                        <div>
+                            <strong style="color:var(--red);">Teachers CSV Columns:</strong>
+                            <ul style="margin-top:4px;list-style:disc;padding-left:20px;color:var(--gray-600);">
+                                <li><strong>Name</strong> - Full name of teacher</li>
+                                <li><strong>Department</strong> - Department name</li>
+                                <li><strong>Classes</strong> - Comma-separated classes</li>
+                                <li><strong>Subjects</strong> - Comma-separated subjects</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong style="color:var(--red);">Pupils CSV Columns:</strong>
+                            <ul style="margin-top:4px;list-style:disc;padding-left:20px;color:var(--gray-600);">
+                                <li><strong>Name</strong> - Full name of pupil</li>
+                                <li><strong>Class</strong> - Class name</li>
+                                <li><strong>Subjects</strong> - Comma-separated subjects</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p style="margin-top:10px;font-size:0.8rem;color:var(--gray-500);">
+                        <i class="fas fa-info-circle"></i> All uploaded users get auto-generated RRSC IDs and default password: <strong>password123</strong>
+                    </p>
+                </div>
+            `;
+        }
+
+        function downloadTeacherTemplate() {
+            const headers = ['Name', 'Department', 'Classes', 'Subjects'];
+            const sampleData = [
+                ['Mr. John Mwansa', 'Mathematics', 'Form 1A, Grade 10A', 'Mathematics, Science'],
+                ['Mrs. Grace Mulenga', 'Humanities', 'Form 1B, Grade 11A', 'English, Social Studies']
+            ];
+            let csv = headers.join(',') + '\n';
+            sampleData.forEach(row => { csv += row.join(',') + '\n'; });
+            downloadCSV(csv, 'teacher_upload_template.csv');
+        }
+
+        function downloadPupilTemplate() {
+            const headers = ['Name', 'Class', 'Subjects'];
+            const sampleData = [
+                ['Mary Banda', 'Form 1A', 'Mathematics, English, Science'],
+                ['James Phiri', 'Grade 10A', 'Mathematics, English, Biology, Chemistry']
+            ];
+            let csv = headers.join(',') + '\n';
+            sampleData.forEach(row => { csv += row.join(',') + '\n'; });
+            downloadCSV(csv, 'pupil_upload_template.csv');
+        }
+
+        function downloadCSV(csv, filename) {
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+        }
+
+        document.getElementById('teacherCSV')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('teacherFileName').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const text = event.target.result;
+                    const lines = text.split('\n').filter(line => line.trim());
+                    if (lines.length > 1) {
+                        const headers = lines[0].split(',').map(h => h.trim());
+                        const data = lines.slice(1).map(line => line.split(',').map(c => c.trim()));
+                        showCSVPreview('teacherPreview', headers, data);
+                    } else { alert('❌ CSV file is empty or invalid.'); }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        document.getElementById('pupilCSV')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('pupilFileName').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const text = event.target.result;
+                    const lines = text.split('\n').filter(line => line.trim());
+                    if (lines.length > 1) {
+                        const headers = lines[0].split(',').map(h => h.trim());
+                        const data = lines.slice(1).map(line => line.split(',').map(c => c.trim()));
+                        showCSVPreview('pupilPreview', headers, data);
+                    } else { alert('❌ CSV file is empty or invalid.'); }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        function showCSVPreview(containerId, headers, data) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            let html =
+                `<h5 style="margin-bottom:8px;">📊 Preview (${data.length} records)</h5><table><thead><tr>`;
+            headers.forEach(h => { html += `<th>${h}</th>`; });
+            html += `</tr></thead><tbody>`;
+            const previewData = data.slice(0, 10);
+            previewData.forEach(row => {
+                html += '<tr>';
+                row.forEach(cell => { html += `<td>${cell || '-'}</td>`; });
+                html += '</tr>';
+            });
+            if (data.length > 10) {
+                html +=
+                    `<tr><td colspan="${headers.length}" style="text-align:center;color:var(--gray-500);">... and ${data.length - 10} more records</td></tr>`;
+            }
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+            container.style.display = 'block';
+        }
+
+        function uploadTeachers() {
+            const fileInput = document.getElementById('teacherCSV');
+            if (!fileInput.files || !fileInput.files[0]) { alert('Please select a CSV file first.'); return; }
+
+            const progress = document.getElementById('teacherProgress');
+            const status = document.getElementById('teacherStatus');
+            const fill = document.getElementById('teacherProgressFill');
+            progress.style.display = 'block';
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    const text = event.target.result;
+                    const lines = text.split('\n').filter(line => line.trim());
+                    if (lines.length < 2) { alert('❌ CSV file is empty or invalid.');
+                        progress.style.display = 'none'; return; }
+
+                    const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+                    const nameIdx = headers.indexOf('name');
+                    const deptIdx = headers.indexOf('department');
+                    const classIdx = headers.indexOf('classes');
+                    const subjectIdx = headers.indexOf('subjects');
+
+                    if (nameIdx === -1 || deptIdx === -1) {
+                        alert('❌ CSV must have "Name" and "Department" columns.');
+                        progress.style.display = 'none';
+                        return;
+                    }
+
+                    const data = lines.slice(1).map(line => line.split(',').map(c => c.trim()));
+                    let success = 0,
+                        errors = 0;
+                    const total = data.length;
+
+                    data.forEach((row, index) => {
+                        const name = row[nameIdx] || '';
+                        const department = row[deptIdx] || 'General';
+                        const classes = classIdx !== -1 ? row[classIdx] || '' : '';
+                        const subjects = subjectIdx !== -1 ? row[subjectIdx] || '' : '';
+
+                        if (name) {
+                            try {
+                                const teacherId = 't' + (Object.keys(DB.getTeachers()).length + 1);
+                                const username = 'teacher' + (Object.keys(DB.getUsers()).length + 1);
+                                const classList = classes ? classes.split(',').map(c => c.trim()) : [];
+                                const subjectList = subjects ? subjects.split(',').map(s => s.trim()) : [];
+
+                                DB.addUser({ id: teacherId, username: username, password: 'password123',
+                                    role: 'teacher', name: name, class: department, department: department });
+                                DB.addTeacher({ id: teacherId, name: name, department: department,
+                                    classes: classList });
+                                subjectList.forEach(s => DB.assignTeacherSubject(teacherId, s));
+                                success++;
+                            } catch (e) { errors++; }
+                        } else { errors++; }
+
+                        const progressPercent = Math.round(((index + 1) / total) * 100);
+                        fill.style.width = progressPercent + '%';
+                        status.textContent =
+                        `Processing ${index + 1}/${total}... (${success} added, ${errors} errors)`;
+                    });
+
+                    status.textContent = `✅ Complete! ${success} teachers added successfully, ${errors} errors.`;
+                    fill.style.width = '100%';
+                    renderDashboard(currentUser);
+                    renderAnnouncements();
+                    alert(`✅ Upload complete! ${success} teachers added.`);
+
+                } catch (e) { alert('❌ Error processing CSV: ' + e.message);
+                    progress.style.display = 'none'; }
+            };
+            reader.readAsText(fileInput.files[0]);
+        }
+
+        function uploadPupils() {
+            const fileInput = document.getElementById('pupilCSV');
+            if (!fileInput.files || !fileInput.files[0]) { alert('Please select a CSV file first.'); return; }
+
+            const progress = document.getElementById('pupilProgress');
+            const status = document.getElementById('pupilStatus');
+            const fill = document.getElementById('pupilProgressFill');
+            progress.style.display = 'block';
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    const text = event.target.result;
+                    const lines = text.split('\n').filter(line => line.trim());
+                    if (lines.length < 2) { alert('❌ CSV file is empty or invalid.');
+                        progress.style.display = 'none'; return; }
+
+                    const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+                    const nameIdx = headers.indexOf('name');
+                    const classIdx = headers.indexOf('class');
+                    const subjectIdx = headers.indexOf('subjects');
+
+                    if (nameIdx === -1 || classIdx === -1) {
+                        alert('❌ CSV must have "Name" and "Class" columns.');
+                        progress.style.display = 'none';
+                        return;
+                    }
+
+                    const data = lines.slice(1).map(line => line.split(',').map(c => c.trim()));
+                    const classes = DB.getClasses();
+
+                    let success = 0,
+                        errors = 0;
+                    const total = data.length;
+
+                    data.forEach((row, index) => {
+                        const name = row[nameIdx] || '';
+                        const cls = row[classIdx] || 'Form 1A';
+                        const subjects = subjectIdx !== -1 ? row[subjectIdx] || '' : '';
+
+                        if (name) {
+                            try {
+                                const pupils = DB.getPupils();
+                                const num = Object.keys(pupils).length + 1;
+                                const id = 'RRSC' + String(num).padStart(4, '0');
+                                const username = id.toLowerCase();
+                                const pupilId = 'p' + num;
+                                const subjectList = subjects ? subjects.split(',').map(s => s.trim()) : [
+                                    'Mathematics', 'English'
+                                ];
+
+                                DB.addUser({ id: pupilId, username: username, password: 'password123',
+                                    role: 'pupil', name: name, class: cls, studentId: id });
+                                DB.addPupil({ id: pupilId, name: name, class: cls, studentId: id,
+                                    subjects: subjectList });
+
+                                const fees = DB.getFees();
+                                fees[pupilId] = { term1: { total: 00, paid: 0, status: 'Pending' },
+                                    term2: { total: 00, paid: 0, status: 'Pending' },
+                                    term3: { total: 00, paid: 0, status: 'Pending' } };
+
+                                DB.addMessage(pupilId, { from: 'Admin',
+                                    body: 'Welcome to Redrhino School!', date: new Date().toISOString()
+                                        .split('T')[0] });
+
+                                const cAs = DB.getCAs();
+                                if (!cAs[cls]) {
+                                    cAs[cls] = { term1: {}, term2: {}, term3: {} };
+                                    subjectList.forEach(s => {
+                                        cAs[cls].term1[s] = { test1: Math.floor(Math.random() * 10) +
+                                            10, test2: Math.floor(Math.random() * 10) + 10 };
+                                        cAs[cls].term2[s] = { test1: Math.floor(Math.random() * 10) +
+                                            10, test2: Math.floor(Math.random() * 10) + 10 };
+                                        cAs[cls].term3[s] = { test1: Math.floor(Math.random() * 10) +
+                                            10, test2: Math.floor(Math.random() * 10) + 10 };
+                                    });
+                                }
+                                DB.save();
+                                success++;
+                            } catch (e) { errors++; }
+                        } else { errors++; }
+
+                        const progressPercent = Math.round(((index + 1) / total) * 100);
+                        fill.style.width = progressPercent + '%';
+                        status.textContent =
+                        `Processing ${index + 1}/${total}... (${success} added, ${errors} errors)`;
+                    });
+
+                    status.textContent = `✅ Complete! ${success} pupils added successfully, ${errors} errors.`;
+                    fill.style.width = '100%';
+                    renderDashboard(currentUser);
+                    renderAnnouncements();
+                    alert(`✅ Upload complete! ${success} pupils added.`);
+
+                } catch (e) { alert('❌ Error processing CSV: ' + e.message);
+                    progress.style.display = 'none'; }
+            };
+            reader.readAsText(fileInput.files[0]);
+        }
+
+        // ============================================================
+        // ADMIN RENDER FUNCTIONS
+        // ============================================================
+        function renderAdminOverview(user) {
+            const pupils = DB.getPupils();
+            const teachers = DB.getTeachers();
+            const announcements = DB.getAnnouncements();
+            const users = DB.getUsers();
+            return `
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px;">
+                    <div class="stat-card"><div class="number">${Object.keys(users).length}</div><div class="label">Total Users</div></div>
+                    <div class="stat-card" style="border-top-color:var(--brown);"><div class="number" style="color:var(--brown);">${Object.keys(teachers).length}</div><div class="label">Teachers</div></div>
+                    <div class="stat-card" style="border-top-color:#2e7d32;"><div class="number" style="color:#2e7d32;">${Object.keys(pupils).length}</div><div class="label">Pupils</div></div>
+                    <div class="stat-card" style="border-top-color:#f57c00;"><div class="number" style="color:#f57c00;">${announcements.length}</div><div class="label">Posts</div></div>
+                </div>
+                <div style="background:var(--white);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow-sm);">
+                    <h4>🛠️ Admin Controls</h4>
+                    <ul style="margin-top:6px;font-size:0.9rem;">
+                        <li>✅ Manage all users, teachers, and pupils</li>
+                        <li>✅ Bulk upload teachers and pupils via CSV</li>
+                        <li>✅ Create/Edit/Delete classes, subjects, departments</li>
+                        <li>✅ Assign teachers to classes and subjects</li>
+                        <li>✅ Manage pupil fees and payments</li>
+                        <li>✅ Send messages to pupils</li>
+                        <li>✅ Post, edit, and delete announcements</li>
+                        <li>✅ View authentication logs</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        function renderAdminUsers(user) {
+            const users = DB.getUsers();
+            let html =
+                `<h4>👥 All Users</h4><div class="table-container"><table><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Class/Dept</th><th>Actions</th></tr></thead><tbody>`;
+            for (const key in users) {
+                const u = users[key];
+                const displayId = u.studentId || key;
+                html += `
+                    <tr>
+                        <td><strong>${displayId}</strong></td>
+                        <td>${u.name}</td>
+                        <td><span class="badge-red">${u.role}</span></td>
+                        <td>${u.class || 'N/A'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="resetUserPassword('${key}')"><i class="fas fa-key"></i></button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteUserAccount('${key}')"><i class="fas fa-trash"></i></button>
+                            <button class="btn btn-sm btn-brown" onclick="editUserAccount('${key}')"><i class="fas fa-edit"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }
+            html += `</tbody></table></div>`;
+            return html;
+        }
+
+        function renderAdminPupils(user) {
+            const pupils = DB.getPupils();
+            const classes = DB.getClasses();
+            const subjects = DB.getSubjects();
+
+            let html = `
+                <h4>🎓 Manage Pupils</h4>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                    <button class="btn btn-primary btn-sm" onclick="showAddPupilForm()"><i class="fas fa-plus"></i> Add Pupil</button>
+                    <button class="btn btn-brown btn-sm" onclick="addBulkPupils()"><i class="fas fa-users"></i> Add Bulk Pupils</button>
+                </div>
+                <div id="addPupilForm" style="display:none;" class="form-card">
+                    <h4>Add New Pupil</h4>
+                    <div class="form-group"><label>Full Name</label><input type="text" id="pupilName" placeholder="Enter full name" /></div>
+                    <div class="form-group"><label>Class</label><select id="pupilClassSelect">${classes.map(c => `<option value="${c}">${c}</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Subjects (hold Ctrl)</label><select id="pupilSubjects" multiple style="height:100px;">${subjects.map(s => `<option value="${s}">${s}</option>`).join('')}</select></div>
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn btn-primary btn-sm" onclick="savePupil()"><i class="fas fa-save"></i> Save Pupil</button>
+                        <button class="btn btn-danger btn-sm" onclick="document.getElementById('addPupilForm').style.display='none'">Cancel</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table><thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Subjects</th><th>Actions</th></tr></thead><tbody>
+            `;
+            for (const id in pupils) {
+                const p = pupils[id];
+                html += `
+                    <tr>
+                        <td><strong>${p.studentId}</strong></td>
+                        <td>${p.name}</td>
+                        <td>${p.class}</td>
+                        <td>${p.subjects?.join(', ') || 'None'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="editPupil('${id}')"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger" onclick="deletePupil('${id}')"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }
+            html += `</tbody></table></div>`;
+            return html;
+        }
+
+        function renderAdminTeachers(user) {
+            const teachers = DB.getTeachers();
+            const departments = DB.getDepartments();
+            const classes = DB.getClasses();
+            const subjects = DB.getSubjects();
+
+            let html = `
+                <h4>👨‍🏫 Manage Teachers</h4>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                    <button class="btn btn-primary btn-sm" onclick="showAddTeacherForm()"><i class="fas fa-plus"></i> Add Teacher</button>
+                </div>
+                <div id="addTeacherForm" style="display:none;" class="form-card">
+                    <h4>Add New Teacher</h4>
+                    <div class="form-group"><label>Full Name</label><input type="text" id="teacherName" placeholder="Enter full name" /></div>
+                    <div class="form-group"><label>Department</label><select id="teacherDepartment">${departments.map(d => `<option value="${d}">${d}</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Classes (hold Ctrl)</label><select id="teacherClasses" multiple style="height:80px;">${classes.map(c => `<option value="${c}">${c}</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Subjects (hold Ctrl)</label><select id="teacherSubjectsSelect" multiple style="height:80px;">${subjects.map(s => `<option value="${s}">${s}</option>`).join('')}</select></div>
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn btn-primary btn-sm" onclick="saveTeacher()"><i class="fas fa-save"></i> Save Teacher</button>
+                        <button class="btn btn-danger btn-sm" onclick="document.getElementById('addTeacherForm').style.display='none'">Cancel</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Classes</th><th>Subjects</th><th>Actions</th></tr></thead><tbody>
+            `;
+            for (const id in teachers) {
+                const t = teachers[id];
+                const teacherSubjects = DB.getTeacherSubjects()[id] || [];
+                html += `
+                    <tr>
+                        <td><strong>${id}</strong></td>
+                        <td>${t.name}</td>
+                        <td>${t.department}</td>
+                        <td>${t.classes?.join(', ') || 'None'}</td>
+                        <td>${teacherSubjects.join(', ') || 'None'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="editTeacher('${id}')"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteTeacher('${id}')"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }
+            html += `</tbody></table></div>`;
+            return html;
+        }
+
+        function renderAdminClasses(user) {
+            const classes = DB.getClasses();
+            const subjects = DB.getSubjects();
+            const departments = DB.getDepartments();
+
+            let html = `
+                <h4>📚 Manage Classes, Subjects & Departments</h4>
+                <div class="grid-2">
+                    <div class="form-card">
+                        <h4>Add Class</h4>
+                        <div class="form-group"><input type="text" id="newClassInput" placeholder="e.g. Form 3A" /></div>
+                        <button class="btn btn-primary btn-sm" onclick="addNewClass()"><i class="fas fa-plus"></i> Add Class</button>
+                        <div style="margin-top:10px;"><strong>Current Classes:</strong>
+                            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">${classes.map(c => `<span class="badge-red" style="padding:4px 12px;">${c} <i class="fas fa-times" style="cursor:pointer;margin-left:4px;" onclick="removeClass('${c}')"></i></span>`).join('')}</div>
+                        </div>
+                    </div>
+                    <div class="form-card">
+                        <h4>Add Subject</h4>
+                        <div class="form-group"><input type="text" id="newSubjectInput" placeholder="e.g. Physics" /></div>
+                        <button class="btn btn-brown btn-sm" onclick="addNewSubject()"><i class="fas fa-plus"></i> Add Subject</button>
+                        <div style="margin-top:10px;"><strong>Current Subjects:</strong>
+                            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">${subjects.map(s => `<span class="badge-red" style="padding:4px 12px;background:var(--brown-light);color:var(--brown);">${s} <i class="fas fa-times" style="cursor:pointer;margin-left:4px;" onclick="removeSubject('${s}')"></i></span>`).join('')}</div>
+                        </div>
+                    </div>
+                    <div class="form-card" style="grid-column:1/-1;">
+                        <h4>Add Department</h4>
+                        <div class="form-group"><input type="text" id="newDeptInput" placeholder="e.g. Fine Arts" /></div>
+                        <button class="btn btn-warning btn-sm" onclick="addNewDepartment()"><i class="fas fa-plus"></i> Add Department</button>
+                        <div style="margin-top:10px;"><strong>Current Departments:</strong>
+                            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">${departments.map(d => `<span class="badge-red" style="padding:4px 12px;background:var(--red-light);color:var(--red);">${d} <i class="fas fa-times" style="cursor:pointer;margin-left:4px;" onclick="removeDepartment('${d}')"></i></span>`).join('')}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-card">
+                    <h4>Assign Teacher to Class</h4>
+                    <div class="form-group"><label>Teacher</label><select id="assignTeacherSelect">${Object.keys(DB.getTeachers()).map(id => `<option value="${id}">${DB.getTeachers()[id].name}</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Class</label><select id="assignClassSelect">${classes.map(c => `<option value="${c}">${c}</option>`).join('')}</select></div>
+                    <button class="btn btn-primary btn-sm" onclick="assignTeacherToClass()"><i class="fas fa-link"></i> Assign</button>
+                </div>
+            `;
+            return html;
+        }
+
+        function renderAdminFees(user) {
+            const pupils = DB.getPupils();
+            let html = `
+                <h4>💰 Fee Management</h4>
+                <div class="form-card">
+                    <div class="form-group"><label>Select Pupil</label><select id="feePupilSelect">${Object.keys(pupils).map(id => `<option value="${id}">${pupils[id].name} (${pupils[id].studentId})</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Term</label><select id="feeTermSelect"><option value="term1">Term 1</option><option value="term2">Term 2</option><option value="term3">Term 3</option></select></div>
+                    <div class="form-group"><label>Total Fee (K)</label><input type="number" id="feeTotal" placeholder="Total amount" /></div>
+                    <div class="form-group"><label>Amount Paid (K)</label><input type="number" id="feeAmount" placeholder="Amount paid" /></div>
+                    <button class="btn btn-primary" onclick="markFeePaid()"><i class="fas fa-check"></i> Update Fee</button>
+                </div>
+                <div class="table-container">
+                    <table><thead><tr><th>Pupil</th><th>ID</th><th>Term 1</th><th>Term 2</th><th>Term 3</th></tr></thead><tbody>
+            `;
+            const fees = DB.getFees();
+            for (const id in fees) {
+                const pupil = pupils[id];
+                if (!pupil) continue;
+                const f = fees[id];
+                html += `
+                    <tr>
+                        <td><strong>${pupil.name}</strong></td>
+                        <td>${pupil.studentId}</td>
+                        <td class="status-${f.term1.status.toLowerCase()}">K${f.term1.paid}/${f.term1.total} (${f.term1.status})</td>
+                        <td class="status-${f.term2.status.toLowerCase()}">K${f.term2.paid}/${f.term2.total} (${f.term2.status})</td>
+                        <td class="status-${f.term3.status.toLowerCase()}">K${f.term3.paid}/${f.term3.total} (${f.term3.status})</td>
+                    </tr>
+                `;
+            }
+            html += `</tbody></table></div>`;
+            return html;
+        }
+
+        function renderAdminMessages(user) {
+            const pupils = DB.getPupils();
+            let html = `
+                <h4>💬 Send Message to Pupils</h4>
+                <div class="form-card">
+                    <div class="form-group"><label>Select Pupil</label><select id="messagePupilSelect">${Object.keys(pupils).map(id => `<option value="${id}">${pupils[id].name} (${pupils[id].studentId})</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Message</label><textarea id="messageText" placeholder="Write message..."></textarea></div>
+                    <button class="btn btn-primary" onclick="sendAdminMessage()"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </div>
+                <div><h4 style="margin-bottom:10px;">Recent Messages</h4>
+                ${Object.keys(pupils).map(id => {
+                    const msgs = DB.getMessages()[id] || [];
+                    return msgs.length > 0 ? `
+                        <div style="background:var(--white);padding:12px;border-radius:var(--radius);margin-bottom:8px;box-shadow:var(--shadow-sm);">
+                            <strong>${pupils[id].name}</strong>
+                            ${msgs.slice(-3).map(m => `
+                                <div class="message-item" style="margin-top:4px;">
+                                    <div class="msg-sender">${m.from}</div>
+                                    <div class="msg-body">${m.body}</div>
+                                    <div class="msg-date">${m.date}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''
+                }).join('')}</div>
+            `;
+            return html;
+        }
+
+        function renderAdminAuth(user) {
+            const logs = DB.getAuthLogs();
+            let html =
+                `<h4>🔐 Authentication Logs</h4><div class="table-container"><table><thead><tr><th>User</th><th>Action</th><th>Timestamp</th></tr></thead><tbody>`;
+            for (const key in logs) {
+                logs[key].forEach(log => {
+                    html +=
+                    `<tr><td><strong>${key}</strong></td><td>${log.action}</td><td>${log.date}</td></tr>`;
+                });
+            }
+            html += `</tbody></table></div>`;
+            return html;
+        }
+
+        // ============================================================
+        // ACCOUNTANT RENDER FUNCTIONS
+        // ============================================================
+        function renderAccountantOverview(user) {
+            const pupils = DB.getPupils();
+            const fees = DB.getFees();
+            let totalFees = 0,
+                totalPaid = 0;
+            for (const id in fees) { for (const term in fees[id]) { totalFees += fees[id][term].total;
+                    totalPaid += fees[id][term].paid; } }
+            return `
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px;">
+                    <div class="stat-card"><div class="number">${Object.keys(pupils).length}</div><div class="label">Total Pupils</div></div>
+                    <div class="stat-card" style="border-top-color:#2e7d32;"><div class="number" style="color:#2e7d32;">K${totalPaid}</div><div class="label">Total Paid</div></div>
+                    <div class="stat-card" style="border-top-color:#f57c00;"><div class="number" style="color:#f57c00;">K${totalFees - totalPaid}</div><div class="label">Outstanding</div></div>
+                </div>
+                <div style="background:var(--white);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow-sm);">
+                    <h4>💰 Accountant Dashboard</h4>
+                    <ul style="margin-top:6px;font-size:0.9rem;">
+                        <li>✅ Manage pupil fees and payments</li>
+                        <li>✅ View payment history</li>
+                        <li>✅ Generate financial reports</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        function renderAccountantFees(user) {
+            const pupils = DB.getPupils();
+            let html = `
+                <h4>💰 Fee Management</h4>
+                <div class="form-card">
+                    <div class="form-group"><label>Select Pupil</label><select id="accFeePupilSelect">${Object.keys(pupils).map(id => `<option value="${id}">${pupils[id].name} (${pupils[id].studentId})</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Term</label><select id="accFeeTermSelect"><option value="term1">Term 1</option><option value="term2">Term 2</option><option value="term3">Term 3</option></select></div>
+                    <div class="form-group"><label>Total Fee (K)</label><input type="number" id="accFeeTotal" placeholder="Total amount" /></div>
+                    <div class="form-group"><label>Amount Paid (K)</label><input type="number" id="accFeeAmount" placeholder="Amount paid" /></div>
+                    <button class="btn btn-primary" onclick="accountantMarkFeePaid()"><i class="fas fa-check"></i> Update Fee</button>
+                </div>
+                <div class="table-container">
+                    <table><thead><tr><th>Pupil</th><th>ID</th><th>Term 1</th><th>Term 2</th><th>Term 3</th></tr></thead><tbody>
+            `;
+            const fees = DB.getFees();
+            for (const id in fees) {
+                const pupil = pupils[id];
+                if (!pupil) continue;
+                const f = fees[id];
+                html += `
+                    <tr>
+                        <td><strong>${pupil.name}</strong></td>
+                        <td>${pupil.studentId}</td>
+                        <td class="status-${f.term1.status.toLowerCase()}">K${f.term1.paid}/${f.term1.total} (${f.term1.status})</td>
+                        <td class="status-${f.term2.status.toLowerCase()}">K${f.term2.paid}/${f.term2.total} (${f.term2.status})</td>
+                        <td class="status-${f.term3.status.toLowerCase()}">K${f.term3.paid}/${f.term3.total} (${f.term3.status})</td>
+                    </tr>
+                `;
+            }
+            html += `</tbody></table></div>`;
+            return html;
+        }
+
+        function renderAccountantPayments(user) {
+            const pupils = DB.getPupils();
+            const fees = DB.getFees();
+            let html =
+                `<h4>💳 Payment History</h4><div class="table-container"><table><thead><tr><th>Pupil</th><th>ID</th><th>Term</th><th>Total (K)</th><th>Paid (K)</th><th>Balance</th><th>Status</th></tr></thead><tbody>`;
+            const termNames = { term1: 'Term 1', term2: 'Term 2', term3: 'Term 3' };
+            for (const id in fees) {
+                const pupil = pupils[id];
+                if (!pupil) continue;
+                for (const term in fees[id]) {
+                    const f = fees[id][term];
+                    html += `
+                        <tr>
+                            <td>${pupil.name}</td>
+                            <td>${pupil.studentId}</td>
+                            <td>${termNames[term]}</td>
+                            <td>${f.total}</td>
+                            <td>${f.paid}</td>
+                            <td>${f.total - f.paid}</td>
+                            <td class="status-${f.status.toLowerCase()}">${f.status}</td>
+                        </tr>
+                    `;
+                }
+            }
+            html += `</tbody></table></div>`;
+            return html;
+        }
+
+        function renderAccountantReports(user) {
+            const pupils = DB.getPupils();
+            const fees = DB.getFees();
+            let totalFees = 0,
+                totalPaid = 0;
+            let paidCount = 0,
+                pendingCount = 0;
+            for (const id in fees) {
+                for (const term in fees[id]) {
+                    totalFees += fees[id][term].total;
+                    totalPaid += fees[id][term].paid;
+                    if (fees[id][term].status === 'Paid') paidCount++;
+                    else pendingCount++;
+                }
+            }
+            return `
+                <h4>📄 Financial Reports</h4>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;">
+                    <div class="stat-card"><div class="number">K${totalFees}</div><div class="label">Total Fees</div></div>
+                    <div class="stat-card" style="border-top-color:#2e7d32;"><div class="number" style="color:#2e7d32;">K${totalPaid}</div><div class="label">Total Collected</div></div>
+                    <div class="stat-card" style="border-top-color:#f57c00;"><div class="number" style="color:#f57c00;">K${totalFees - totalPaid}</div><div class="label">Outstanding</div></div>
+                    <div class="stat-card" style="border-top-color:#2e7d32;"><div class="number" style="color:#2e7d32;">${paidCount}</div><div class="label">Paid Terms</div></div>
+                    <div class="stat-card" style="border-top-color:#d32f2f;"><div class="number" style="color:#d32f2f;">${pendingCount}</div><div class="label">Pending Terms</div></div>
+                </div>
+                <button class="btn btn-primary" onclick="generateReport()"><i class="fas fa-file-pdf"></i> Generate Full Report</button>
+                <div id="reportOutput" style="margin-top:16px;"></div>
+            `;
+        }
+
+        function generateReport() {
+            const pupils = DB.getPupils();
+            const fees = DB.getFees();
+            let html = `
+                <div class="result-statement">
+                    <div class="header">
+                        <div class="school-logo">
+                            <div class="logo-big"></div>
+                            <div><div class="school-name">🦏 Redrhino Secondary School</div>
+                            <div class="school-motto">"Education is the key to a bright future"</div></div>
+                        </div>
+                        <div class="student-info">
+                            <span><span class="label">Report:</span> Financial Summary</span>
+                            <span><span class="label">Date:</span> ${new Date().toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                    <table>
+                        <thead><tr><th>Pupil</th><th>ID</th><th>Term 1</th><th>Term 2</th><th>Term 3</th><th>Total</th></tr></thead>
+                        <tbody>
+            `;
+            for (const id in fees) {
+                const pupil = pupils[id];
+                if (!pupil) continue;
+                const f = fees[id];
+                const total = f.term1.total + f.term2.total + f.term3.total;
+                const paid = f.term1.paid + f.term2.paid + f.term3.paid;
+                html += `
+                    <tr>
+                        <td>${pupil.name}</td>
+                        <td>${pupil.studentId}</td>
+                        <td class="status-${f.term1.status.toLowerCase()}">K${f.term1.paid}/${f.term1.total}</td>
+                        <td class="status-${f.term2.status.toLowerCase()}">K${f.term2.paid}/${f.term2.total}</td>
+                        <td class="status-${f.term3.status.toLowerCase()}">K${f.term3.paid}/${f.term3.total}</td>
+                        <td><strong>K${paid}/${total}</strong></td>
+                    </tr>
+                `;
+            }
+            html += `</tbody></table>
+                    <div class="footer"><p>Generated on ${new Date().toLocaleDateString()}</p></div>
+                </div>
+            `;
+            document.getElementById('reportOutput').innerHTML = html;
+            alert('✅ Report generated!');
+        }
+
+        // ============================================================
+        // TEACHER RENDER FUNCTIONS WITH INDIVIDUAL CA UPLOAD
+        // ============================================================
+        function renderTeacherOverview(user) {
+            const teacherSubjects = DB.getTeacherSubjects();
+            const subjects = teacherSubjects[user.id] || [];
+            return `
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px;">
+                    <div style="background:var(--white);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow-sm);border-left:4px solid var(--red);">
+                        <div style="font-weight:600;">👨‍🏫 ${user.name}</div>
+                        <div style="color:var(--gray-600);font-size:0.8rem;">${user.department || 'N/A'}</div>
+                    </div>
+                    <div style="background:var(--white);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow-sm);border-left:4px solid var(--brown);">
+                        <div style="font-weight:600;">📚 ${subjects.length} Subjects</div>
+                        <div style="color:var(--gray-600);font-size:0.8rem;">${subjects.join(', ') || 'None'}</div>
+                    </div>
+                </div>
+                <div style="background:var(--white);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow-sm);">
+                    <h4>📋 Teacher Tools</h4>
+                    <ul style="margin-top:6px;font-size:0.9rem;">
+                        <li>✅ Upload CAs for individual pupils (Test 1 & Test 2 per term)</li>
+                        <li>✅ Comment on pupil reports</li>
+                        <li>✅ Upload learning materials</li>
+                        <li>✅ View timetable</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        function renderTeacherCA(user) {
+            const pupils = DB.getPupils();
+            const classes = DB.getClasses();
+            const subjects = DB.getSubjects();
+
+            let pupilOptions = '<option value="">Select Pupil</option>';
+            for (const id in pupils) {
+                const p = pupils[id];
+                pupilOptions += `<option value="${id}">${p.name} (${p.studentId}) - ${p.class}</option>`;
+            }
+
+            let html = `
+                <h4>📝 Upload CA for Individual Pupil</h4>
+                <div class="individual-ca-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Select Pupil</label>
+                            <select id="caPupilSelect">${pupilOptions}</select>
+                        </div>
+                        <div class="form-group">
+                            <label>Term</label>
+                            <select id="caTermSelect">
+                                <option value="term1">Term 1</option>
+                                <option value="term2">Term 2</option>
+                                <option value="term3">Term 3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <select id="caSubjectSelect">
+                                ${subjects.map(s => `<option value="${s}">${s}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Class</label>
+                            <select id="caClassSelect">
+                                ${classes.map(c => `<option value="${c}">${c}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row" style="margin-top:12px;">
+                        <div class="form-group">
+                            <label>Test 1 (0-40)</label>
+                            <input type="number" id="caTest1" min="0" max="20" placeholder="0-40" />
+                        </div>
+                        <div class="form-group">
+                            <label>Test 2 (0-60)</label>
+                            <input type="number" id="caTest2" min="0" max="20" placeholder="0-60" />
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:end;">
+                            <button class="btn btn-primary" onclick="saveIndividualCA()" style="width:100%;">
+                                <i class="fas fa-save"></i> Save CA
+                            </button>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:end;">
+                            <button class="btn btn-brown" onclick="uploadCAFile()" style="width:100%;">
+                                <i class="fas fa-file-csv"></i> Bulk CSV Upload
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h4 style="padding:12px;">All CAs</h4>
+                    <table>
+                        <thead><tr><th>Pupil</th><th>Class</th><th>Term</th><th>Subject</th><th>Test 1</th><th>Test 2</th><th>Actions</th></tr></thead>
+                        <tbody id="caTableBody">
+                            ${renderCATable()}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            return html;
+        }
+
+        function renderCATable() {
+            const cAs = DB.getCAs();
+            const pupils = DB.getPupils();
+            let html = '';
+            let hasData = false;
+
+            for (const classKey in cAs) {
+                for (const term in cAs[classKey]) {
+                    for (const key in cAs[classKey][term]) {
+                        const data = cAs[classKey][term][key];
+                        // Check if it's an individual CA (starts with pupilId_)
+                        if (key.includes('_')) {
+                            const pupilId = key.split('_')[0];
+                            const pupil = pupils[pupilId];
+                            const pupilName = pupil ? pupil.name : 'Unknown';
+                            const studentId = pupil ? pupil.studentId : 'N/A';
+                            html += `
+                                <tr>
+                                    <td><strong>${pupilName}</strong> (${studentId})</td>
+                                    <td>${classKey}</td>
+                                    <td>${term}</td>
+                                    <td>${data.subject}</td>
+                                    <td>${data.test1}</td>
+                                    <td>${data.test2}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteCAItem('${classKey}','${term}','${key}')"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `;
+                            hasData = true;
+                        } else {
+                            // Legacy or class-level CA
+                            html += `
+                                <tr>
+                                    <td><strong>Class-wide</strong></td>
+                                    <td>${classKey}</td>
+                                    <td>${term}</td>
+                                    <td>${key}</td>
+                                    <td>${data.test1}</td>
+                                    <td>${data.test2}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteCAItem('${classKey}','${term}','${key}')"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `;
+                            hasData = true;
+                        }
+                    }
+                }
+            }
+
+            if (!hasData) {
+                html = '<tr><td colspan="7" style="text-align:center;color:var(--gray-500);">No CAs found. Start by uploading CA for a pupil above.</td></tr>';
+            }
+            return html;
+        }
+
+        function saveIndividualCA() {
+            const pupilId = document.getElementById('caPupilSelect')?.value;
+            const term = document.getElementById('caTermSelect')?.value;
+            const subject = document.getElementById('caSubjectSelect')?.value;
+            const classKey = document.getElementById('caClassSelect')?.value;
+            const test1 = parseInt(document.getElementById('caTest1')?.value) || 0;
+            const test2 = parseInt(document.getElementById('caTest2')?.value) || 0;
+
+            if (!pupilId) { alert('Please select a pupil.'); return; }
+            if (!term || !subject || !classKey) { alert('Please fill all fields.'); return; }
+            if (test1 < 0 || test1 > 20 || test2 < 0 || test2 > 20) {
+                alert('Test scores must be between 0 and 20.');
+                return;
+            }
+
+            DB.addIndividualCA(pupilId, classKey, term, subject, test1, test2);
+
+            // Also add to pupil's subjects if not already
+            const pupils = DB.getPupils();
+            if (pupils[pupilId]) {
+                const pupil = pupils[pupilId];
+                if (!pupil.subjects) pupil.subjects = [];
+                if (!pupil.subjects.includes(subject)) {
+                    pupil.subjects.push(subject);
+                    DB.save();
+                }
+            }
+
+            document.getElementById('caTest1').value = '';
+            document.getElementById('caTest2').value = '';
+            alert('✅ CA saved for pupil!');
+            renderDashboard(currentUser);
+        }
+
+        function deleteCAItem(classKey, term, key) {
+            if (confirm('Delete this CA?')) {
+                if (DB.data.cAs[classKey] && DB.data.cAs[classKey][term]) {
+                    delete DB.data.cAs[classKey][term][key];
+                    DB.save();
+                    alert('✅ CA deleted.');
+                    renderDashboard(currentUser);
+                }
+            }
+        }
+
+        function uploadCAFile() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.csv';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        try {
+                            const text = event.target.result;
+                            const lines = text.split('\n').filter(line => line.trim());
+                            if (lines.length < 2) { alert('❌ CSV file is empty.'); return; }
+
+                            const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+                            const pupilIdx = headers.indexOf('pupil');
+                            const classIdx = headers.indexOf('class');
+                            const termIdx = headers.indexOf('term');
+                            const subjectIdx = headers.indexOf('subject');
+                            const test1Idx = headers.indexOf('test1');
+                            const test2Idx = headers.indexOf('test2');
+
+                            if (pupilIdx === -1 || classIdx === -1 || termIdx === -1 || subjectIdx === -1) {
+                                alert('❌ CSV must have: Pupil, Class, Term, Subject, Test1, Test2 columns.');
+                                return;
+                            }
+
+                            const pupils = DB.getPupils();
+                            let count = 0;
+                            const data = lines.slice(1).map(line => line.split(',').map(c => c.trim()));
+
+                            data.forEach(row => {
+                                const pupilName = row[pupilIdx] || '';
+                                const classKey = row[classIdx] || '';
+                                const term = row[termIdx] || '';
+                                const subject = row[subjectIdx] || '';
+                                const test1 = parseInt(row[test1Idx]) || 0;
+                                const test2 = parseInt(row[test2Idx]) || 0;
+
+                                // Find pupil by name
+                                let pupilId = null;
+                                for (const id in pupils) {
+                                    if (pupils[id].name.toLowerCase() === pupilName.toLowerCase()) {
+                                        pupilId = id;
+                                        break;
+                                    }
+                                }
+
+                                if (pupilId && classKey && term && subject) {
+                                    DB.addIndividualCA(pupilId, classKey, term, subject, test1, test2);
+                                    count++;
+                                }
+                            });
+
+                            alert('✅ Imported ' + count + ' CAs from CSV.');
+                            renderDashboard(currentUser);
+                        } catch (err) { alert('❌ Error parsing CSV: ' + err.message); }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        function renderTeacherComments(user) {
+            const pupils = DB.getPupils();
+            const comments = DB.getComments();
+
+            let html = `
+                <h4>💬 Comments on Pupil Reports</h4>
+                <div class="form-card">
+                    <div class="form-group"><label>Select Pupil</label><select id="commentPupilSelect">${Object.keys(pupils).map(id => `<option value="${id}">${pupils[id].name} (${pupils[id].studentId})</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Comment</label><textarea id="commentText" placeholder="Write comment..."></textarea></div>
+                    <button class="btn btn-primary" onclick="addTeacherComment()"><i class="fas fa-comment"></i> Add Comment</button>
+                </div>
+                <div>
+                    ${Object.keys(comments).length > 0 ? Object.keys(comments).map(id => `
+                        <div style="background:var(--white);padding:12px;border-radius:var(--radius);margin-bottom:8px;box-shadow:var(--shadow-sm);">
+                            <strong>${pupils[id]?.name || id}</strong>
+                            ${comments[id].map(c => `
+                                <div class="message-item" style="margin-top:4px;">
+                                    <div class="msg-sender">${c.from}</div>
+                                    <div class="msg-body">${c.comment}</div>
+                                    <div class="msg-date">${c.date}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `).join('') : '<p style="color:var(--gray-500);">No comments yet.</p>'}
+                </div>
+            `;
+            return html;
+        }
+
+        function renderTeacherTimetable(user) {
+            const timetable = DB.getTimetable();
+            let html = `<h4>📅 Your Timetable</h4>`;
+            for (const cls in timetable) {
+                html += `
+                    <div style="background:var(--white);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:10px;">
+                        <h5 style="color:var(--red);">${cls}</h5>
+                        ${Object.keys(timetable[cls]).map(day => `
+                            <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--gray-100);">
+                                <span><strong>${day}</strong></span>
+                                <span>${timetable[cls][day]}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            return html;
+        }
+
+        function renderTeacherMaterials(user) {
+            const materials = DB.getMaterials();
+            const classes = DB.getClasses();
+
+            let html = `
+                <h4>📚 Upload Learning Materials</h4>
+                <div class="form-card">
+                    <div class="form-group"><label>Class</label><select id="materialClassSelect">${classes.map(cls => `<option value="${cls}">${cls}</option>`).join('')}</select></div>
+                    <div class="form-group"><label>Title</label><input type="text" id="materialTitle" placeholder="Enter title" /></div>
+                    <div class="form-group"><label>Type</label><select id="materialType"><option value="document">Document</option><option value="video">Video</option><option value="image">Image</option></select></div>
+                    <div class="form-group"><label>URL or Upload</label><input type="text" id="materialUrl" placeholder="https://example.com/file.pdf" /></div>
+                    <div class="file-upload-wrapper" onclick="document.getElementById('materialFileUpload').click()">
+                        <i class="fas fa-cloud-upload-alt icon"></i><p>Upload from device</p>
+                        <input type="file" id="materialFileUpload" accept="image/*,video/*,.pdf,.doc,.docx" />
+                    </div>
+                    <button class="btn btn-primary" onclick="uploadTeacherMaterial()"><i class="fas fa-upload"></i> Upload</button>
+                </div>
+                <div style="display:grid;gap:10px;">
+                    ${Object.keys(materials).map(cls => `
+                        <div style="background:var(--white);padding:12px;border-radius:var(--radius);box-shadow:var(--shadow-sm);">
+                            <h5 style="color:var(--brown);">${cls}</h5>
+                            ${materials[cls].map(m => `
+                                <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--gray-100);">
+                                    <span><i class="fas fa-${m.type === 'video' ? 'film' : m.type === 'image' ? 'image' : 'file-pdf'}"></i> ${m.title}</span>
+                                    <span style="font-size:0.7rem;color:var(--gray-500);">${m.date}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            return html;
+        }
+
+        // ============================================================
+        // PUPIL RENDER FUNCTIONS
+        // ============================================================
+        function renderPupilOverview(user) {
+            const fees = DB.getFees()[user.id];
+            const totalFees = fees ? Object.values(fees).reduce((sum, t) => sum + t.total, 0) : 0;
+            const totalPaid = fees ? Object.values(fees).reduce((sum, t) => sum + t.paid, 0) : 0;
+            const messages = DB.getMessages()[user.id] || [];
+
+            return `
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:18px;">
+                    <div style="background:var(--white);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;border-top:4px solid var(--red);">
+                        <div style="font-size:1.3rem;font-weight:800;color:var(--red);">${user.class}</div>
+                        <div style="color:var(--gray-600);font-size:0.75rem;">Class</div>
+                    </div>
+                    <div style="background:var(--white);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;border-top:4px solid #2e7d32;">
+                        <div style="font-size:1.3rem;font-weight:800;color:#2e7d32;">K${totalPaid}</div>
+                        <div style="color:var(--gray-600);font-size:0.75rem;">Paid (K${totalFees})</div>
+                    </div>
+                    <div style="background:var(--white);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;border-top:4px solid var(--brown);">
+                        <div style="font-size:1.3rem;font-weight:800;color:var(--brown);">${user.subjects?.length || 0}</div>
+                        <div style="color:var(--gray-600);font-size:0.75rem;">Subjects</div>
+                    </div>
+                    <div style="background:var(--white);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;border-top:4px solid #f57c00;">
+                        <div style="font-size:1.3rem;font-weight:800;color:#f57c00;">${messages.length}</div>
+                        <div style="color:var(--gray-600);font-size:0.75rem;">Messages</div>
+                    </div>
+                </div>
+                <div style="background:var(--white);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow-sm);">
+                    <h4>📋 Quick Links</h4>
+                    <ul style="margin-top:4px;font-size:0.9rem;">
+                        <li>✅ View your grades (Test 1 & Test 2 per term)</li>
+                        <li>✅ Check fee payments</li>
+                        <li>✅ Access learning materials</li>
+                        <li>✅ Read messages from teachers</li>
+                        <li>✅ Download your official statement</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        function renderPupilGrades(user) {
+            const classKey = user.class;
+            const pupilId = user.id;
+            const cAs = DB.getCAs();
+
+            let html = `<h4>📈 My Grades</h4>`;
+
+            if (cAs[classKey]) {
+                const terms = ['term1', 'term2', 'term3'];
+                const termNames = { term1: 'Term 1', term2: 'Term 2', term3: 'Term 3' };
+
+                terms.forEach(term => {
+                    const termData = cAs[classKey][term];
+                    let pupilResults = [];
+                    let total = 0,
+                        count = 0;
+
+                    // Get pupil's CAs for this term
+                    for (const key in termData) {
+                        if (key.startsWith(pupilId + '_')) {
+                            const data = termData[key];
+                            const sum = (data.test1 || 0) + (data.test2 || 0);
+                            pupilResults.push({ subject: data.subject, test1: data.test1, test2: data.test2,
+                                sum: sum });
+                            total += sum;
+                            count++;
+                        }
+                    }
+
+                    if (pupilResults.length > 0) {
+                        html += `
+                            <div style="background:var(--white);padding:12px;border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:12px;">
+                                <h5 style="color:var(--red);">${termNames[term]}</h5>
+                                <div class="table-container">
+                                    <table><thead><tr><th>Subject</th><th>Test 1</th><th>Test 2</th><th>Total</th></tr></thead><tbody>
+                        `;
+                        pupilResults.forEach(r => {
+                            html += `
+                                <tr>
+                                    <td><strong>${r.subject}</strong></td>
+                                    <td>${r.test1}</td>
+                                    <td>${r.test2}</td>
+                                    <td><strong>${r.sum}</strong></td>
+                                </tr>
+                            `;
+                        });
+                        html += `
+                                        <tr style="background:var(--cream-dark);font-weight:600;">
+                                            <td colspan="3" style="text-align:right;">Average</td>
+                                            <td>${count > 0 ? (total / count).toFixed(1) : 'N/A'}</td>
+                                        </tr>
+                                    </tbody></table>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                // Check if any results were found
+                let hasResults = false;
+                for (const term in cAs[classKey]) {
+                    for (const key in cAs[classKey][term]) {
+                        if (key.startsWith(pupilId + '_')) { hasResults = true; break; }
+                    }
+                    if (hasResults) break;
+                }
+
+                if (!hasResults) {
+                    html += `<p style="color:var(--gray-500);">No grades available for you yet. Your teacher will upload your CAs soon.</p>`;
+                }
+            } else {
+                html += `<p style="color:var(--gray-500);">No grades available for your class.</p>`;
+            }
+            return html;
+        }
+
+        function renderPupilFees(user) {
+            const fees = DB.getFees()[user.id];
+            if (!fees) return `<p>No fee records found.</p>`;
+            let html =
+                `<h4>💰 Fee Payment History</h4><div class="table-container"><table><thead><tr><th>Term</th><th>Total (K)</th><th>Paid (K)</th><th>Balance</th><th>Status</th></tr></thead><tbody>`;
+            const termNames = { term1: 'Term 1', term2: 'Term 2', term3: 'Term 3' };
+            for (const term in fees) {
+                const f = fees[term];
+                html += `
+                    <tr>
+                        <td><strong>${termNames[term] || term}</strong></td>
+                        <td>${f.total}</td>
+                        <td>${f.paid}</td>
+                        <td>${f.total - f.paid}</td>
+                        <td class="status-${f.status.toLowerCase()}">${f.status}</td>
+                    </tr>
+                `;
+            }
+            html += `</tbody></table></div>`;
+            return html;
+        }
+
+        function renderPupilMaterials(user) {
+            const classKey = user.class;
+            const materials = DB.getMaterials();
+            let html = `<h4>📚 Learning Materials</h4>`;
+            if (materials[classKey] && materials[classKey].length > 0) {
+                html += `
+                    <div style="display:grid;gap:8px;">
+                        ${materials[classKey].map(m => `
+                            <div style="background:var(--white);padding:12px;border-radius:var(--radius);box-shadow:var(--shadow-sm);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                                <div>
+                                    <i class="fas fa-${m.type === 'video' ? 'film' : m.type === 'image' ? 'image' : 'file-pdf'}" style="color:var(--red);margin-right:6px;"></i>
+                                    <strong>${m.title}</strong>
+                                    <span style="font-size:0.7rem;color:var(--gray-500);margin-left:6px;">${m.date}</span>
+                                </div>
+                                <a href="${m.url}" class="btn btn-sm btn-primary" target="_blank"><i class="fas fa-download"></i> View</a>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                html += `<p style="color:var(--gray-500);">No materials available for your class.</p>`;
+            }
+            return html;
+        }
+
+        function renderPupilSubjects(user) {
+            const subjects = user.subjects || [];
+            return `
+                <h4>📖 My Subjects</h4>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;">
+                    ${subjects.map(s => `
+                        <div style="background:var(--white);padding:12px;border-radius:var(--radius);box-shadow:var(--shadow-sm);text-align:center;border-bottom:3px solid var(--red);">
+                            <div style="font-weight:600;font-size:0.9rem;">${s}</div>
+                        </div>
+                    `).join('')}
+                    ${subjects.length === 0 ? '<p style="color:var(--gray-500);">No subjects assigned yet.</p>' : ''}
+                </div>
+            `;
+        }
+
+        function renderPupilMessages(user) {
+            const messages = DB.getMessages()[user.id] || [];
+            return `
+                <h4>💬 Messages from Teachers</h4>
+                ${messages.length > 0 ? messages.map(m => `
+                    <div class="message-item">
+                        <div class="msg-sender">${m.from}</div>
+                        <div class="msg-body">${m.body}</div>
+                        <div class="msg-date">${m.date}</div>
+                    </div>
+                `).join('') : '<p style="color:var(--gray-500);">No messages yet.</p>'}
+            `;
+        }
+
+        // ============================================================
+        // PUPIL STATEMENT
+        // ============================================================
+        function renderPupilStatement(user) {
+            const fees = DB.getFees()[user.id];
+            const comments = DB.getComments()[user.id] || [];
+            const cAs = DB.getCAs()[user.class];
+            const termNames = { term1: 'Term 1', term2: 'Term 2', term3: 'Term 3' };
+            const pupilId = user.id;
+
+            let html = `
+                <h4>📄 Official Statement of Results</h4>
+                <div class="result-statement" id="statementContent">
+                    <div class="header">
+                        <div class="school-logo">
+                            <div class="logo-big"></div>
+                            <div>
+                                <div class="school-name">🦏 Redrhino Secondary School</div>
+                                <div class="school-motto">"Education is the key to a bright future"</div>
+                            </div>
+                        </div>
+                        <div class="student-info">
+                            <span><span class="label">Student:</span> ${user.name}</span>
+                            <span><span class="label">ID:</span> ${user.studentId}</span>
+                            <span><span class="label">Class:</span> ${user.class}</span>
+                            <span><span class="label">Date:</span> ${new Date().toLocaleDateString()}</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:20px;">
+                        <h5 style="color:var(--brown);margin-bottom:10px;font-size:1rem;">📊 Academic Performance</h5>
+                        ${cAs ? ['term1', 'term2', 'term3'].map(term => {
+                            const termData = cAs[term];
+                            if (!termData) return '';
+                            let total = 0, count = 0;
+                            const subjectRows = [];
+                            for (const key in termData) {
+                                if (key.startsWith(pupilId + '_')) {
+                                    const data = termData[key];
+                                    const sum = (data.test1 || 0) + (data.test2 || 0);
+                                    total += sum;
+                                    count++;
+                                    subjectRows.push(`<tr><td>${data.subject}</td><td>${data.test1}</td><td>${data.test2}</td><td><strong>${sum}</strong></td></tr>`);
+                                }
+                            }
+                            if (subjectRows.length === 0) return '';
+                            return `
+                                <div class="term-section">
+                                    <div class="term-title">
+                                        ${termNames[term] || term}
+                                        <span class="term-total">Average: ${count > 0 ? (total / count).toFixed(1) : 'N/A'}%</span>
+                                    </div>
+                                    <table>
+                                        <thead><tr><th>Subject</th><th>Test 1</th><th>Test 2</th><th>Total</th></tr></thead>
+                                        <tbody>${subjectRows.join('')}
+                                            <tr style="background:var(--cream-dark);font-weight:600;">
+                                                <td colspan="3" style="text-align:right;">Term Average</td>
+                                                <td>${count > 0 ? (total / count).toFixed(1) : 'N/A'}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            `;
+                        }).join('') : '<p style="color:var(--gray-500);">No academic records available.</p>'}
+                    </div>
+
+                    ${fees ? `
+                        <div style="margin-top:20px;">
+                            <h5 style="color:var(--brown);margin-bottom:10px;font-size:1rem;">💰 Fee Summary</h5>
+                            <table>
+                                <thead><tr><th>Term</th><th>Total (K)</th><th>Paid (K)</th><th>Balance (K)</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    ${Object.keys(fees).map(term => `
+                                        <tr>
+                                            <td>${termNames[term] || term}</td>
+                                            <td>${fees[term].total}</td>
+                                            <td>${fees[term].paid}</td>
+                                            <td>${fees[term].total - fees[term].paid}</td>
+                                            <td class="status-${fees[term].status.toLowerCase()}">${fees[term].status}</td>
+                                        </tr>
+                                    `).join('')}
+                                    <tr style="background:var(--cream-dark);font-weight:600;">
+                                        <td><strong>TOTAL</strong></td>
+                                        <td>${Object.values(fees).reduce((s, t) => s + t.total, 0)}</td>
+                                        <td>${Object.values(fees).reduce((s, t) => s + t.paid, 0)}</td>
+                                        <td>${Object.values(fees).reduce((s, t) => s + (t.total - t.paid), 0)}</td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : ''}
+
+                    <div class="comments-section">
+                        <h5>📝 Teacher Comments</h5>
+                        ${comments.length > 0 ? comments.map(c => `
+                            <div class="comment-item">
+                                <span class="commenter">${c.from}:</span> ${c.comment}
+                                <span style="font-size:0.7rem;color:var(--gray-500);margin-left:8px;">${c.date}</span>
+                            </div>
+                        `).join('') : '<p style="color:var(--gray-500);font-size:0.9rem;">No comments yet.</p>'}
+                    </div>
+
+                    <div class="footer">
+                        <p>This is a computer-generated statement. For verification, contact the school administration.</p>
+                        <div class="signature">
+                            <div class="sig-line"><div class="line"></div><span style="font-size:0.8rem;">Class Teacher</span></div>
+                            <div class="sig-line"><div class="line"></div><span style="font-size:0.8rem;">Head of Department</span></div>
+                            <div class="sig-line"><div class="line"></div><span style="font-size:0.8rem;">Principal</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn btn-success" onclick="downloadStatement()"><i class="fas fa-download"></i> Download PDF</button>
+                    <button class="btn btn-primary" onclick="printStatement()"><i class="fas fa-print"></i> Print Statement</button>
+                </div>
+            `;
+
+            return html;
+        }
+
+        function downloadStatement() {
+            const content = document.getElementById('statementContent');
+            if (!content) return;
+
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8" />
+                    <title>Statement - Redrhino School</title>
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        body { font-family: 'Times New Roman', serif; padding: 40px; background: #fff; color: #1a1a1a; }
+                        .result-statement { max-width: 900px; margin: 0 auto; background: #fff; }
+                        .header { text-align: center; border-bottom: 3px solid #c8102e; padding-bottom: 16px; margin-bottom: 20px; }
+                        .school-logo { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 6px; }
+                        .logo-big { width: 60px; height: 60px; background: linear-gradient(135deg, #c8102e, #6d4c41); border-radius: 50%; border: 3px solid #6d4c41; position: relative; display: inline-block; }
+                        .logo-big::after { content: '🦏'; font-size: 2.2rem; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+                        .school-name { font-size: 1.8rem; font-weight: 800; color: #c8102e; letter-spacing: 1px; }
+                        .school-motto { font-size: 0.85rem; color: #6d4c41; font-style: italic; letter-spacing: 2px; }
+                        .student-info { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding: 10px 16px; background: #f5ede0; border-radius: 8px; font-size: 0.95rem; }
+                        .student-info .label { color: #757575; font-weight: 400; }
+                        .student-info span { font-weight: 600; }
+                        .term-section { margin-bottom: 20px; }
+                        .term-title { background: #c8102e; color: #fff; padding: 6px 14px; border-radius: 6px; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+                        .term-title .term-total { font-weight: 400; font-size: 0.85rem; opacity: 0.9; }
+                        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 8px; }
+                        table th { background: #f5ede0; padding: 8px 12px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600; }
+                        table td { padding: 8px 12px; border: 1px solid #e0e0e0; }
+                        table tr:nth-child(even) { background: #fafafa; }
+                        .status-paid { color: #2e7d32; font-weight: 600; }
+                        .status-pending { color: #f57c00; font-weight: 600; }
+                        .comments-section { margin-top: 16px; padding: 16px; background: #fdf8f0; border-radius: 8px; border-left: 4px solid #6d4c41; }
+                        .comments-section h5 { color: #6d4c41; margin-bottom: 8px; font-size: 0.95rem; }
+                        .comment-item { padding: 4px 0; border-bottom: 1px solid #eeeeee; font-size: 0.9rem; }
+                        .comment-item:last-child { border-bottom: none; }
+                        .comment-item .commenter { font-weight: 600; color: #c8102e; }
+                        .footer { text-align: center; margin-top: 20px; padding-top: 16px; border-top: 2px solid #eeeeee; font-size: 0.75rem; color: #9e9e9e; }
+                        .signature { display: flex; justify-content: space-around; margin-top: 12px; flex-wrap: wrap; gap: 20px; }
+                        .signature .sig-line { text-align: center; }
+                        .signature .sig-line .line { width: 150px; border-top: 1px solid #bdbdbd; margin: 4px auto; }
+                        @media print { body { padding: 20px; } .result-statement { box-shadow: none; } }
+                        @media (max-width: 768px) {
+                            body { padding: 20px; }
+                            .student-info { flex-direction: column; align-items: center; text-align: center; }
+                            table { font-size: 0.75rem; }
+                            table th, table td { padding: 4px 6px; }
+                            .school-name { font-size: 1.2rem; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${content.outerHTML}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Statement_${currentUser?.studentId || 'pupil'}_${new Date().toISOString().split('T')[0]}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            alert('✅ Statement downloaded! Open the HTML file in your browser and use "Print > Save as PDF" to get a PDF.');
+        }
+
+        function printStatement() {
+            const content = document.getElementById('statementContent');
+            if (!content) return;
+
+            const printWindow = window.open('', '_blank', 'width=900,height=700');
+            if (!printWindow) {
+                alert('Please allow popups to print the statement.');
+                return;
+            }
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8" />
+                    <title>Statement - Redrhino School</title>
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        body { font-family: 'Times New Roman', serif; padding: 30px; background: #fff; color: #1a1a1a; }
+                        .result-statement { max-width: 900px; margin: 0 auto; background: #fff; }
+                        .header { text-align: center; border-bottom: 3px solid #c8102e; padding-bottom: 16px; margin-bottom: 20px; }
+                        .school-logo { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 6px; }
+                        .logo-big { width: 60px; height: 60px; background: linear-gradient(135deg, #c8102e, #6d4c41); border-radius: 50%; border: 3px solid #6d4c41; position: relative; display: inline-block; }
+                        .logo-big::after { content: '🦏'; font-size: 2.2rem; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+                        .school-name { font-size: 1.8rem; font-weight: 800; color: #c8102e; letter-spacing: 1px; }
+                        .school-motto { font-size: 0.85rem; color: #6d4c41; font-style: italic; letter-spacing: 2px; }
+                        .student-info { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding: 10px 16px; background: #f5ede0; border-radius: 8px; font-size: 0.95rem; }
+                        .student-info .label { color: #757575; font-weight: 400; }
+                        .student-info span { font-weight: 600; }
+                        .term-section { margin-bottom: 20px; }
+                        .term-title { background: #c8102e; color: #fff; padding: 6px 14px; border-radius: 6px; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+                        .term-title .term-total { font-weight: 400; font-size: 0.85rem; opacity: 0.9; }
+                        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 8px; }
+                        table th { background: #f5ede0; padding: 8px 12px; text-align: left; border: 1px solid #e0e0e0; font-weight: 600; }
+                        table td { padding: 8px 12px; border: 1px solid #e0e0e0; }
+                        table tr:nth-child(even) { background: #fafafa; }
+                        .status-paid { color: #2e7d32; font-weight: 600; }
+                        .status-pending { color: #f57c00; font-weight: 600; }
+                        .comments-section { margin-top: 16px; padding: 16px; background: #fdf8f0; border-radius: 8px; border-left: 4px solid #6d4c41; }
+                        .comments-section h5 { color: #6d4c41; margin-bottom: 8px; font-size: 0.95rem; }
+                        .comment-item { padding: 4px 0; border-bottom: 1px solid #eeeeee; font-size: 0.9rem; }
+                        .comment-item:last-child { border-bottom: none; }
+                        .comment-item .commenter { font-weight: 600; color: #c8102e; }
+                        .footer { text-align: center; margin-top: 20px; padding-top: 16px; border-top: 2px solid #eeeeee; font-size: 0.75rem; color: #9e9e9e; }
+                        .signature { display: flex; justify-content: space-around; margin-top: 12px; flex-wrap: wrap; gap: 20px; }
+                        .signature .sig-line { text-align: center; }
+                        .signature .sig-line .line { width: 150px; border-top: 1px solid #bdbdbd; margin: 4px auto; }
+                        @media print { body { padding: 20px; } .result-statement { box-shadow: none; } }
+                        @media (max-width: 768px) {
+                            body { padding: 15px; }
+                            .student-info { flex-direction: column; align-items: center; text-align: center; }
+                            table { font-size: 0.7rem; }
+                            table th, table td { padding: 3px 5px; }
+                            .school-name { font-size: 1rem; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${content.outerHTML}
+                    <script>window.onload = function() { window.print(); }<\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        // ============================================================
+        // PASSWORD CHANGE
+        // ============================================================
+        function renderPasswordChange(user) {
+            return `
+                <div style="max-width:450px;">
+                    <h4>🔑 Change Password</h4>
+                    <div class="form-card">
+                        <div class="form-group"><label>Current Password</label><input type="password" id="dashCurrentPass" placeholder="Enter current password" /></div>
+                        <div class="form-group"><label>New Password</label><input type="password" id="dashNewPass" placeholder="Enter new password" /></div>
+                        <div class="form-group"><label>Confirm New Password</label><input type="password" id="dashConfirmPass" placeholder="Confirm new password" /></div>
+                        <button class="btn btn-primary" onclick="changePasswordFromDash()"><i class="fas fa-key"></i> Update Password</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // ACTION FUNCTIONS
+        // ============================================================
+
+        function showAddPupilForm() {
+            const form = document.getElementById('addPupilForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function savePupil() {
+            const name = document.getElementById('pupilName').value.trim();
+            const cls = document.getElementById('pupilClassSelect').value;
+            const subjects = Array.from(document.getElementById('pupilSubjects').selectedOptions).map(o => o.value);
+            if (!name) { alert('Please enter pupil name.'); return; }
+
+            const pupils = DB.getPupils();
+            const num = Object.keys(pupils).length + 1;
+            const id = 'RRSC' + String(num).padStart(4, '0');
+            const username = id.toLowerCase();
+            const pupilId = 'p' + num;
+
+            DB.addUser({ id: pupilId, username: username, password: 'password123', role: 'pupil', name: name, class: cls,
+                studentId: id });
+            DB.addPupil({ id: pupilId, name: name, class: cls, studentId: id, subjects: subjects });
+            const fees = DB.getFees();
+            fees[pupilId] = { term1: { total: 00, paid: 0, status: 'Pending' }, term2: { total: 00, paid: 0,
+                    status: 'Pending' }, term3: { total: 00, paid: 0, status: 'Pending' } };
+            DB.save();
+            DB.addMessage(pupilId, { from: 'Admin', body: 'Welcome to Redrhino School!', date: new Date().toISOString()
+                    .split('T')[0] });
+
+            document.getElementById('pupilName').value = '';
+            document.getElementById('addPupilForm').style.display = 'none';
+            alert('✅ Pupil added: ' + name + ' (ID: ' + id + ', Password: password123)');
+            renderDashboard(currentUser);
+            renderAnnouncements();
+        }
+
+        function addBulkPupils() {
+            const count = parseInt(prompt('How many pupils to add?', '3'));
+            if (!count || count < 1) return;
+            const pupils = DB.getPupils();
+            const currentCount = Object.keys(pupils).length;
+            const classes = DB.getClasses();
+            const subjects = DB.getSubjects();
+            const names = ['Mary', 'James', 'Sarah', 'David', 'Grace', 'Peter', 'Alice', 'John', 'Faith', 'Joseph',
+                'Esther', 'Daniel', 'Ruth', 'Samuel', 'Miriam', 'Joshua', 'Naomi', 'Isaiah', 'Tina', 'Victor'
+            ];
+
+            for (let i = 0; i < count; i++) {
+                const num = currentCount + i + 1;
+                const id = 'RRSC' + String(num).padStart(4, '0');
+                const username = id.toLowerCase();
+                const pupilId = 'p' + num;
+                const name = names[num % names.length] + ' ' + (num + 1);
+                const cls = classes[num % classes.length];
+                const subj = subjects.slice(0, Math.min(3 + (num % 3), subjects.length));
+
+                DB.addUser({ id: pupilId, username: username, password: 'password123', role: 'pupil', name: name,
+                    class: cls, studentId: id });
+                DB.addPupil({ id: pupilId, name: name, class: cls, studentId: id, subjects: subj });
+                const fees = DB.getFees();
+                fees[pupilId] = { term1: { total: 00, paid: 0, status: 'Pending' }, term2: { total: 00, paid: 0,
+                        status: 'Pending' }, term3: { total: 00, paid: 0, status: 'Pending' } };
+                DB.save();
+
+                const cAs = DB.getCAs();
+                if (!cAs[cls]) {
+                    cAs[cls] = { term1: {}, term2: {}, term3: {} };
+                    subj.forEach(s => {
+                        cAs[cls].term1[s] = { test1: Math.floor(Math.random() * 10) + 10, test2: Math.floor(Math
+                                .random() * 10) + 10 };
+                        cAs[cls].term2[s] = { test1: Math.floor(Math.random() * 10) + 10, test2: Math.floor(Math
+                                .random() * 10) + 10 };
+                        cAs[cls].term3[s] = { test1: Math.floor(Math.random() * 10) + 10, test2: Math.floor(Math
+                                .random() * 10) + 10 };
+                    });
+                    DB.save();
+                }
+                DB.addMessage(pupilId, { from: 'Admin', body: 'Welcome to Redrhino School!', date: new Date().toISOString()
+                        .split('T')[0] });
+            }
+
+            alert('✅ Added ' + count + ' pupils with password: password123');
+            renderDashboard(currentUser);
+            renderAnnouncements();
+        }
+
+        function editPupil(id) {
+            const pupil = DB.getPupils()[id];
+            if (!pupil) return;
+            const newName = prompt('Enter new name:', pupil.name);
+            if (newName) {
+                DB.updatePupil(id, { name: newName });
+                DB.updateUser(pupil.studentId.toLowerCase(), { name: newName });
+                alert('✅ Pupil updated.');
+                renderDashboard(currentUser);
+            }
+        }
+
+        function deletePupil(id) {
+            if (!confirm('Delete this pupil?')) return;
+            const pupil = DB.getPupils()[id];
+            if (pupil) { DB.deletePupil(id);
+                DB.deleteUser(pupil.studentId.toLowerCase());
+                alert('✅ Pupil deleted.');
+                renderDashboard(currentUser);
+                renderAnnouncements(); }
+        }
+
+        function showAddTeacherForm() {
+            const form = document.getElementById('addTeacherForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function saveTeacher() {
+            const name = document.getElementById('teacherName').value.trim();
+            const dept = document.getElementById('teacherDepartment').value;
+            const classes = Array.from(document.getElementById('teacherClasses').selectedOptions).map(o => o.value);
+            const subjects = Array.from(document.getElementById('teacherSubjectsSelect').selectedOptions).map(o => o.value);
+
+            if (!name) { alert('Please enter teacher name.'); return; }
+
+            const teacherId = 't' + (Object.keys(DB.getTeachers()).length + 1);
+            const username = 'teacher' + (Object.keys(DB.getUsers()).length + 1);
+
+            DB.addUser({ id: teacherId, username: username, password: 'password123', role: 'teacher', name: name,
+                class: dept, department: dept });
+            DB.addTeacher({ id: teacherId, name: name, department: dept, classes: classes });
+            subjects.forEach(s => DB.assignTeacherSubject(teacherId, s));
+
+            document.getElementById('teacherName').value = '';
+            document.getElementById('addTeacherForm').style.display = 'none';
+            alert('✅ Teacher added: ' + name + ' (Username: ' + username + ', Password: password123)');
+            renderDashboard(currentUser);
+            renderAnnouncements();
+        }
+
+        function editTeacher(id) {
+            const teacher = DB.getTeachers()[id];
+            if (!teacher) return;
+            const newName = prompt('Enter new name:', teacher.name);
+            if (newName) {
+                DB.updateTeacher(id, { name: newName });
+                const users = DB.getUsers();
+                for (const key in users) { if (users[key].id === id) { DB.updateUser(key, { name: newName }); break; } }
+                alert('✅ Teacher updated.');
+                renderDashboard(currentUser);
+            }
+        }
+
+        function deleteTeacher(id) {
+            if (!confirm('Delete this teacher?')) return;
+            const teacher = DB.getTeachers()[id];
+            if (teacher) {
+                DB.deleteTeacher(id);
+                const users = DB.getUsers();
+                for (const key in users) { if (users[key].id === id) { DB.deleteUser(key); break; } }
+                alert('✅ Teacher deleted.');
+                renderDashboard(currentUser);
+                renderAnnouncements();
+            }
+        }
+
+        function assignTeacherToClass() {
+            const teacherId = document.getElementById('assignTeacherSelect').value;
+            const cls = document.getElementById('assignClassSelect').value;
+            if (!teacherId || !cls) { alert('Please select teacher and class.'); return; }
+            const teacher = DB.getTeachers()[teacherId];
+            if (teacher) {
+                if (!teacher.classes) teacher.classes = [];
+                if (!teacher.classes.includes(cls)) { teacher.classes.push(cls);
+                    DB.save();
+                    alert('✅ Class assigned to teacher.');
+                    renderDashboard(currentUser); } else { alert('⚠️ Teacher already assigned to this class.'); }
+            }
+        }
+
+        function addNewClass() { const input = document.getElementById('newClassInput'); const cls = input.value.trim(); if (!
+                cls) { alert('Please enter a class name.'); return; }
+            DB.addClass(cls);
+            input.value = '';
+            alert('✅ Class added.');
+            renderDashboard(currentUser); }
+
+        function removeClass(cls) { if (confirm('Remove class ' + cls + '?')) { DB.removeClass(cls);
+                renderDashboard(currentUser); } }
+
+        function addNewSubject() { const input = document.getElementById('newSubjectInput'); const subj = input.value.trim();
+            if (!subj) { alert('Please enter a subject name.'); return; }
+            DB.addSubject(subj);
+            input.value = '';
+            alert('✅ Subject added.');
+            renderDashboard(currentUser); }
+
+        function removeSubject(subj) { if (confirm('Remove subject ' + subj + '?')) { DB.removeSubject(subj);
+                renderDashboard(currentUser); } }
+
+        function addNewDepartment() { const input = document.getElementById('newDeptInput'); const dept = input.value.trim();
+            if (!dept) { alert('Please enter a department name.'); return; }
+            DB.addDepartment(dept);
+            input.value = '';
+            alert('✅ Department added.');
+            renderDashboard(currentUser); }
+
+        function removeDepartment(dept) { if (confirm('Remove department ' + dept + '?')) { DB.removeDepartment(dept);
+                renderDashboard(currentUser); } }
+
+        function markFeePaid() {
+            const pupilId = document.getElementById('feePupilSelect')?.value;
+            const term = document.getElementById('feeTermSelect')?.value;
+            const total = parseFloat(document.getElementById('feeTotal')?.value);
+            const amount = parseFloat(document.getElementById('feeAmount')?.value);
+            if (!pupilId || !term) { alert('Please select pupil and term.'); return; }
+            if (!isNaN(total) && total > 0) { DB.updateFeeTotal(pupilId, term, total); }
+            if (!isNaN(amount) && amount > 0) { DB.addFee(pupilId, term, amount); }
+            alert('✅ Fee updated.');
+            document.getElementById('feeTotal').value = '';
+            document.getElementById('feeAmount').value = '';
+            renderDashboard(currentUser);
+        }
+
+        function sendAdminMessage() {
+            const pupilId = document.getElementById('messagePupilSelect')?.value;
+            const message = document.getElementById('messageText')?.value.trim();
+            if (!pupilId || !message) { alert('Please select pupil and write a message.'); return; }
+            DB.addMessage(pupilId, { from: currentUser?.name || 'Admin', body: message, date: new Date().toISOString()
+                    .split('T')[0] });
+            document.getElementById('messageText').value = '';
+            alert('✅ Message sent to pupil.');
+            renderDashboard(currentUser);
+        }
+
+        function deleteUserAccount(username) {
+            if (!confirm('Delete user ' + username + '?')) return;
+            const user = DB.getUsers()[username];
+            if (user) {
+                if (user.role === 'pupil') { DB.deletePupil(user.id); } else if (user.role === 'teacher') { DB.deleteTeacher(
+                        user.id); }
+                DB.deleteUser(username);
+                alert('✅ User deleted.');
+                renderDashboard(currentUser);
+                renderAnnouncements();
+            }
+        }
+
+        function editUserAccount(username) {
+            const user = DB.getUsers()[username];
+            if (!user) return;
+            const newName = prompt('Enter new name:', user.name);
+            if (newName) {
+                DB.updateUser(username, { name: newName });
+                if (DB.getPupils()[user.id]) { DB.updatePupil(user.id, { name: newName }); }
+                if (DB.getTeachers()[user.id]) { DB.updateTeacher(user.id, { name: newName }); }
+                alert('✅ User updated.');
+                renderDashboard(currentUser);
+            }
+        }
+
+        function resetUserPassword(username) {
+            const newPass = prompt('Enter new password for ' + username + ':', 'password123');
+            if (newPass) { DB.updateUser(username, { password: newPass });
+                alert('✅ Password updated for ' + username);
+                renderDashboard(currentUser); }
+        }
+
+        function accountantMarkFeePaid() {
+            const pupilId = document.getElementById('accFeePupilSelect')?.value;
+            const term = document.getElementById('accFeeTermSelect')?.value;
+            const total = parseFloat(document.getElementById('accFeeTotal')?.value);
+            const amount = parseFloat(document.getElementById('accFeeAmount')?.value);
+            if (!pupilId || !term) { alert('Please select pupil and term.'); return; }
+            if (!isNaN(total) && total > 0) { DB.updateFeeTotal(pupilId, term, total); }
+            if (!isNaN(amount) && amount > 0) { DB.addFee(pupilId, term, amount); }
+            alert('✅ Fee updated.');
+            document.getElementById('accFeeTotal').value = '';
+            document.getElementById('accFeeAmount').value = '';
+            renderDashboard(currentUser);
+        }
+
+        function addTeacherComment() {
+            const pupilId = document.getElementById('commentPupilSelect')?.value;
+            const comment = document.getElementById('commentText')?.value.trim();
+            if (!pupilId || !comment) { alert('Please select a pupil and write a comment.'); return; }
+            DB.addComment(pupilId, { from: currentUser?.name || 'Teacher', comment: comment, date: new Date().toISOString()
+                    .split('T')[0] });
+            DB.addMessage(pupilId, { from: currentUser?.name || 'Teacher', body: '📝 Comment: ' + comment,
+                date: new Date().toISOString().split('T')[0] });
+            document.getElementById('commentText').value = '';
+            alert('✅ Comment added and sent to pupil.');
+            renderDashboard(currentUser);
+        }
+
+        function uploadTeacherMaterial() {
+            const classKey = document.getElementById('materialClassSelect')?.value;
+            const title = document.getElementById('materialTitle')?.value.trim();
+            const type = document.getElementById('materialType')?.value;
+            const url = document.getElementById('materialUrl')?.value.trim();
+            if (!classKey || !title) { alert('Please fill in class and title.'); return; }
+            DB.addMaterial(classKey, { title, type, url: url || '#', date: new Date().toISOString().split('T')[0] });
+            document.getElementById('materialTitle').value = '';
+            document.getElementById('materialUrl').value = '';
+            alert('✅ Material uploaded for ' + classKey);
+            renderDashboard(currentUser);
+        }
+
+        function changePasswordFromDash() {
+            const current = document.getElementById('dashCurrentPass')?.value;
+            const newPass = document.getElementById('dashNewPass')?.value;
+            const confirm = document.getElementById('dashConfirmPass')?.value;
+            if (!current || !newPass || !confirm) { alert('Please fill all fields.'); return; }
+            if (newPass !== confirm) { alert('❌ Passwords do not match.'); return; }
+            if (current !== currentUser?.password) { alert('❌ Current password is incorrect.'); return; }
+            DB.updateUser(currentUser.username, { password: newPass });
+            currentUser.password = newPass;
+            alert('✅ Password updated successfully!');
+            document.getElementById('dashCurrentPass').value = '';
+            document.getElementById('dashNewPass').value = '';
+            document.getElementById('dashConfirmPass').value = '';
+        }
+
+        // ============================================================
+        // LOGOUT
+        // ============================================================
+        function logout() {
+            if (!confirm('Are you sure you want to logout?')) return;
+            if (currentUser) DB.addAuthLog(currentUser.username, 'Logged out');
+
+            currentUser = null;
+            currentRole = null;
+
+            document.getElementById('logoutLink').style.display = 'none';
+            document.getElementById('navCta').style.display = 'flex';
+            document.querySelectorAll('.home-link').forEach(el => el.style.display = '');
+
+            document.getElementById('announcements').style.display = 'block';
+            document.getElementById('postSection').style.display = 'none';
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('home').style.display = 'block';
+
+            renderAnnouncements();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('logoutLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
+
+        function showHome() {
+            if (currentUser) {
+                document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            renderAnnouncements();
+            initSlider();
+        });
+    </script>
+
+</body>
+</html>
